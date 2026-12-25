@@ -1,32 +1,97 @@
-# Rogue Collection: rogue-rs
+# SouthernRogue
 
-This repository contains a data-driven reimplementation of Rogue in modern Rust, known as **rogue-rs**.
+A modern Rust take on **Rogue**, the 1980 dungeon crawler that named a genre. Explore the Dungeons of Doom, find the Amulet of Yendor on level 26, and try not to starve on the way.
 
-## 🚀 Overview
+It plays in a desktop window or in the browser, follows the rules of Unix Rogue v5.4.2, and keeps its levels, monsters and items in plain data files you can edit.
 
-**Created by [SouthernCoder](https://github.com/southerncoder)** as a from-scratch reimagining of the classic Rogue, developed using **AI agentic coding** with [GitHub Copilot](https://github.com/features/copilot). This project used the legacy C/C++ collection by Mike Kamermans as the authoritative reference for behavioral logic and rules.
+![The first level, whose rooms spell out ROGUE, in the boxy theme](docs/images/rogue-boxy.png)
 
-Built on [`bracket-lib`](https://github.com/amethyst/bracket-lib) (terminal rendering, FOV, pathfinding), a lightweight ECS, and `serde`/RON for content management.
+## Features
 
-## ✨ Features
+- **Classic play:** turn-based combat, hunger, traps, secret doors, and potions, scrolls, rings and wands
+- **Endless variety:** randomly generated levels mixed with hand-made ones
+- **Autopilot:** press `A` and a bot explores, fights and loots for you
+- **Themes:** classic, amber, green and boxy, plus pixel-art tiles on the desktop and cyberpunk in the browser
+- **Easy to extend:** draw a level as text, list it in a file, and play it
 
-- **Playable**: `cd rogue-rs && cargo run --bin rogue`
-- **Web/WASM**: Runs in the browser via macroquad — see [`rogue-rs/docs/architecture.md`](rogue-rs/docs/architecture.md#building-and-serving-wasm) for the build steps
-- **Easy to extend**: Add dungeon levels by dropping RON files in `rogue-rs/assets/levels/`. Supports both procedural and hand-authored fixed maps with no recompilation required for native.
-- **Interactive UI**: Features an interactive inventory, autopilot bot, and multiple color themes (classic, amber, green, boxy; plus tiled on desktop and cyberpunk in the browser).
+Saving a game is not supported yet, and a few items only print a message so far. [Gameplay](rogue-rs/docs/gameplay.md) lists which.
 
-The game engine follows the rules of **Unix Rogue v5.4.2** as its canonical reference.
+## Play
 
-See [`rogue-rs/README.md`](rogue-rs/README.md) for full documentation and [`rogue-rs/docs/`](rogue-rs/docs/) for architecture, gameplay, and authoring guides.
+You need a recent stable [Rust toolchain](https://rustup.rs/) and a display with OpenGL. There are no prebuilt downloads yet.
 
----
+```bash
+git clone https://github.com/southerncoder/SouthernRogue.git
+cd SouthernRogue/rogue-rs
+cargo run --release --bin rogue
+```
 
-## 📜 Credits & Licenses
+Run it from `rogue-rs/`, where the game looks for its `assets/` folder.
 
-### Original Rogue Collection
-This project was inspired by and built upon the **[Retro Rogue Collection](https://github.com/mikeyk730/Rogue-Collection)** by **Mike Kamermans (@mikeyk730)**. We are grateful for the preservation of these classic versions which served as the foundation for our reimplementation.
+| To | Run |
+|---|---|
+| Watch the bot play | `cargo run --release --bin rogue -- --demo` |
+| Pick a theme | `cargo run --release --bin rogue -- --theme amber` (or `classic`, `green`, `boxy`, `tiled`) |
+| Try the browser version in a window | `cargo run --release -p rogue-web` |
 
-### rogue-rs (Rust Reimplementation)
-**License**: MIT — see [`rogue-rs/`](rogue-rs/).
+To run it in an actual browser, follow [Building and serving WASM](rogue-rs/docs/architecture.md#building-and-serving-wasm).
 
-*Note: While we have migrated the core rules from the legacy collection, all original license information regarding Unix Rogue and its components can be found in the historical records of the Retro Rogue Collection.*
+### Main keys
+
+| Key | Action |
+|---|---|
+| Arrows or `h` `j` `k` `l`, and `y` `u` `b` `n` for diagonals | Move and attack |
+| `g` | Pick up an item |
+| `i` | Open the pack, then press a letter to use or equip an item |
+| `>` | Go down the stairs |
+| `s` | Search for secret doors |
+| `Tab` | Explore automatically, one step at a time |
+| `A` | Turn the autopilot on or off |
+| `?` | Show all keys |
+
+## Make your own levels
+
+A level is a drawing in a text file:
+
+```text
+----------
+|..@...>.|
+|..$....E|
+----------
+```
+
+Here `@` is the start, `>` the stairs, `$` gold, and `E` an emu that would rather you left. Save it in `rogue-rs/assets/levels/`, add it to `dungeon.ron`, and the desktop game picks it up without recompiling. [Level authoring](rogue-rs/docs/level-authoring.md) explains the file format.
+
+Monsters and items are data files too, in `rogue-rs/assets/`. Rebuild after changing those.
+
+## Development
+
+```bash
+cd rogue-rs
+cargo test --workspace
+cargo clippy --workspace
+```
+
+| Crate | Role |
+|---|---|
+| `rogue-core` | Rules, maps, level generation and data loading |
+| `rogue-engine` | The game itself, independent of any display |
+| `rogue-web` | Browser frontend for the engine, using [macroquad](https://github.com/not-fl3/macroquad) |
+| `rogue-cli` | Desktop frontend, using [bracket-lib](https://github.com/amethyst/bracket-lib) |
+
+`rogue-cli` has its own copy of the game, so gameplay changes must be made in both `rogue-engine` and `rogue-cli`.
+
+More detail: [project guide](rogue-rs/README.md) · [architecture](rogue-rs/docs/architecture.md) · [gameplay](rogue-rs/docs/gameplay.md) · [levels](rogue-rs/docs/level-authoring.md) · [themes](rogue-rs/docs/themes.md)
+
+Found a bug or have an idea? [Open an issue](https://github.com/southerncoder/SouthernRogue/issues).
+
+## Credits
+
+- **Rogue** was created by Michael Toy, Ken Arnold and Glenn Wichman.
+- The **[Retro Rogue Collection](https://github.com/mikeyk730/Rogue-Collection)** by Mike Kaminski ([@mikeyk730](https://github.com/mikeyk730)) preserves the original versions and was the reference for this project.
+- The pixel-art tiles come from that collection, which credits its tilesets to [DawnHack](http://dragondeplatino.deviantart.com/art/DawnHack-NetHack-3-4-3-UnNetHack-5-1-0-416312313) by DragonDePlatino, used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- SouthernRogue is by [SouthernCoder](https://github.com/southerncoder), built with AI coding agents.
+
+## License
+
+The code is under the [MIT License](LICENSE). Rules and tables ported from Unix Rogue remain under [its own BSD-style license](LICENSE-ROGUE.txt). See [credits and licenses](rogue-rs/docs/credits-and-licenses.md) for the rest.
