@@ -15,10 +15,11 @@ The `rogue-cli` has a parallel `theme.rs` that returns bracket-lib `RGB`; keep c
 | `amber` | ASCII | (255, 180, 60) |
 | `green` | ASCII | (80, 255, 80) |
 | `cyberpunk` | ASCII | none; own map colors (see below) |
+| `southern` | ASCII | none; own map and highlight colors (see below) |
 | `boxy` | CP437 box-drawing | none |
 | `tiled` | Pixel-art sprites | none |
 
-In `rogue-web`, press `/` to cycle themes (`tiled` is skipped, as there is no sprite sheet). For `rogue`, choose one at startup with `--theme amber`. In code, set `game.theme = Theme::from_name("amber")`.
+In `rogue-web`, press `/` to cycle themes (`tiled` is skipped, as there is no sprite sheet). `southern` is the default. For `southern-rogue`, choose one at startup with `--theme amber`. In code, set `game.theme = Theme::from_name("amber")`.
 
 ---
 
@@ -59,6 +60,8 @@ Defined in `tile_render()` and `boxy_tile_render()` in `game.rs` (both files):
 | Trap | `^` | (255, 110, 110) |
 
 **Cyberpunk theme** replaces these through `Theme::map_color()`: walls and doors (255, 0, 255), floors (130, 95, 165), passages (0, 255, 255).
+
+**Southern theme** uses the colors of the SouthernRogue token: walls and doors (215, 160, 60), floors (175, 130, 90), passages (230, 65, 80), `header()` (240, 185, 75) and `accent()` (240, 80, 90).
 
 **Boxy theme** uses CP437 box-drawing characters:
 

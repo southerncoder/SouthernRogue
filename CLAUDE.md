@@ -2,16 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-`rogue-rs` is a data-driven Rust reimplementation of Rogue. Unix Rogue v5.4.2 is the canonical reference for rules. All code lives in the `rogue-rs/` Cargo workspace.
+SouthernRogue is a data-driven Rust reimplementation of Rogue. Unix Rogue v5.4.2 is the canonical reference for rules. All code lives in the `rogue-rs/` Cargo workspace.
 
 ## Commands
 
 Run everything from `rogue-rs/`: the game loads `assets/` and writes `rogue_scores.json` relative to the cwd.
 
 ```bash
-cargo run --bin rogue                    # bracket-lib desktop build
-cargo run --bin rogue -- --demo          # start with the autopilot playing
-cargo run --bin rogue -- --theme tiled   # classic | amber | green | boxy | tiled
+cargo run --bin southern-rogue                    # bracket-lib desktop build
+cargo run --bin southern-rogue -- --demo          # start with the autopilot playing
+cargo run --bin southern-rogue -- --theme tiled   # southern (default) | classic | amber | green | cyberpunk | boxy | tiled
 cargo run -p rogue-web                   # macroquad frontend, native
 cargo test --workspace
 cargo test -p rogue-cli --test bot_playthrough bot_descends_from_the_first_level   # single integration test

@@ -1,4 +1,4 @@
-//! bracket-lib terminal frontend for the modern Rust Rogue.
+//! bracket-lib terminal frontend for SouthernRogue.
 
 use bracket_lib::prelude::*;
 use glutin::window::Icon;
@@ -25,7 +25,7 @@ fn main() -> BError {
     let theme_name = args.iter().position(|a| a == "--theme")
         .and_then(|pos| args.get(pos + 1))
         .map(|s| s.as_str())
-        .unwrap_or("classic");
+        .unwrap_or("southern");
 
     // Register the tiled font from embedded bytes so it works regardless of CWD.
     link_resource!(TILE_FONT, "resources/rogue_tiles.png");
@@ -34,7 +34,7 @@ fn main() -> BError {
         // 16×16 pixel tiles (same dimensions as standard mode).
         // A custom font is loaded so pixel-art sprites replace the default glyphs.
         BTermBuilder::new()
-            .with_title("Rogue — Rust edition")
+            .with_title("SouthernRogue")
             .with_resource_path("resources/")
             .with_font("rogue_tiles.png", 16, 16)
             .with_simple_console(SCREEN_WIDTH, SCREEN_HEIGHT, "rogue_tiles.png")
@@ -45,7 +45,7 @@ fn main() -> BError {
         // The default 8×8 font makes the window tiny on modern displays.  Render
         // each tile at 16×16 px so the window opens at a comfortable size.
         BTermBuilder::simple(SCREEN_WIDTH, SCREEN_HEIGHT)?
-            .with_title("Rogue — Rust edition")
+            .with_title("SouthernRogue")
             .with_tile_dimensions(16, 16)
             .with_dimensions(SCREEN_WIDTH, SCREEN_HEIGHT)
             .build()?

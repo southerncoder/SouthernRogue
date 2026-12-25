@@ -62,7 +62,7 @@ Priority each turn:
 5. **Collect** — walk to nearest revealed floor item
 6. **Descend** — head to Amulet of Yendor or down-stairs
 
-Demo mode: `cargo run --bin rogue -- --demo` starts immediately with autopilot.
+Demo mode: `cargo run --bin southern-rogue -- --demo` starts immediately with autopilot.
 
 ---
 

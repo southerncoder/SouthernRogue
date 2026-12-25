@@ -17,12 +17,18 @@ pub enum GlyphStyle {
     Tiled,
 }
 
-/// Map colors that replace the usual ones in a multi-color theme.
+/// Title and highlight text colors of themes without their own.
+const HEADER: (u8, u8, u8) = (255, 220, 0);
+const ACCENT: (u8, u8, u8) = (0, 230, 230);
+
+/// Map and highlight colors that replace the usual ones in a multi-color theme.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct MapPalette {
     wall: (u8, u8, u8),
     floor: (u8, u8, u8),
     passage: (u8, u8, u8),
+    header: (u8, u8, u8),
+    accent: (u8, u8, u8),
 }
 
 /// Neon pink walls, bright blue passages, and a floor that stays in the background.
@@ -30,6 +36,17 @@ const CYBERPUNK: MapPalette = MapPalette {
     wall: (255, 0, 255),
     floor: (130, 95, 165),
     passage: (0, 255, 255),
+    header: HEADER,
+    accent: ACCENT,
+};
+
+/// The colors of the SouthernRogue token: gold walls, bronze floors and ruby passages.
+const SOUTHERN: MapPalette = MapPalette {
+    wall: (215, 160, 60),
+    floor: (175, 130, 90),
+    passage: (230, 65, 80),
+    header: (240, 185, 75),
+    accent: (240, 80, 90),
 };
 
 /// A rendering color theme.
@@ -45,6 +62,7 @@ impl Theme {
     pub fn amber()    -> Self { Self { tint: Some((255, 180, 60)), palette: None, glyph_style: GlyphStyle::Ascii } }
     pub fn green()    -> Self { Self { tint: Some((80, 255, 80)), palette: None,  glyph_style: GlyphStyle::Ascii } }
     pub fn cyberpunk() -> Self { Self { tint: None, palette: Some(CYBERPUNK), glyph_style: GlyphStyle::Ascii } }
+    pub fn southern() -> Self { Self { tint: None, palette: Some(SOUTHERN), glyph_style: GlyphStyle::Ascii } }
     pub fn boxy()     -> Self { Self { tint: None, palette: None, glyph_style: GlyphStyle::Boxy } }
     pub fn tiled()    -> Self { Self { tint: None, palette: None, glyph_style: GlyphStyle::Tiled } }
 
@@ -53,9 +71,11 @@ impl Theme {
             "amber"   => Self::amber(),
             "green"   => Self::green(),
             "cyberpunk" => Self::cyberpunk(),
+            "southern" => Self::southern(),
             "boxy"  => Self::boxy(),
             "tiled" => Self::tiled(),
-            _       => Self::classic(),
+            "classic" => Self::classic(),
+            _       => Self::southern(),
         }
     }
 
@@ -89,9 +109,9 @@ impl Theme {
 
     pub fn bg(&self)     -> (u8, u8, u8) { (0, 0, 0) }
     pub fn fg(&self)     -> (u8, u8, u8) { self.apply((255, 255, 255)) }
-    pub fn header(&self) -> (u8, u8, u8) { self.apply((255, 220, 0)) }
+    pub fn header(&self) -> (u8, u8, u8) { self.apply(self.palette.map_or(HEADER, |p| p.header)) }
     pub fn dim_ui(&self) -> (u8, u8, u8) { self.apply((190, 190, 190)) }
-    pub fn accent(&self) -> (u8, u8, u8) { self.apply((0, 230, 230)) }
+    pub fn accent(&self) -> (u8, u8, u8) { self.apply(self.palette.map_or(ACCENT, |p| p.accent)) }
 
     /// Get a readable name for a theme.
     pub fn name(&self) -> &'static str {
@@ -103,6 +123,8 @@ impl Theme {
             }
         } else if self.palette == Some(CYBERPUNK) {
             "cyberpunk"
+        } else if self.palette == Some(SOUTHERN) {
+            "southern"
         } else {
             match self.glyph_style {
                 GlyphStyle::Ascii  => "classic",
@@ -130,8 +152,18 @@ mod tests {
     }
 
     #[test]
+    fn southern_has_its_own_map_and_highlight_colors() {
+        let southern = Theme::from_name("southern");
+        assert_eq!(southern.map_color(TileKind::Wall, (1, 2, 3)), (215, 160, 60));
+        assert_eq!(southern.header(), southern.apply((240, 185, 75)));
+        assert_eq!(southern.accent(), southern.apply((240, 80, 90)));
+        assert_eq!(Theme::classic().header(), Theme::classic().apply((255, 220, 0)));
+        assert_eq!(Theme::cyberpunk().accent(), Theme::classic().accent());
+    }
+
+    #[test]
     fn theme_names_round_trip() {
-        for name in ["classic", "amber", "green", "cyberpunk", "boxy", "tiled"] {
+        for name in ["classic", "amber", "green", "cyberpunk", "southern", "boxy", "tiled"] {
             assert_eq!(Theme::from_name(name).name(), name);
         }
     }

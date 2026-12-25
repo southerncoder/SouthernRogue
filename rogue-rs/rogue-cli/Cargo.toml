@@ -5,7 +5,7 @@ edition.workspace = true
 license = "GPL-3.0-only AND BSD-3-Clause AND CC-BY-3.0" # CC-BY-3.0: resources/rogue_tiles.png
 authors.workspace = true
 repository.workspace = true
-description = "bracket-lib terminal frontend for the modern Rust Rogue."
+description = "bracket-lib terminal frontend for SouthernRogue."
 
 [dependencies]
 rogue-core = { path = "../rogue-core" }
@@ -21,5 +21,5 @@ glutin = { version = "0.29", default-features = false }
 winresource = "0.1"
 
 [[bin]]
-name = "rogue"
+name = "southern-rogue"
 path = "src/main.rs"
