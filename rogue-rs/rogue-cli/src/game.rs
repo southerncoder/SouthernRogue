@@ -769,7 +769,7 @@ impl Game {
             .map(|(_, (p, _))| p.0)
             .collect();
         if monster_positions.iter().any(|&pos| self.map.is_visible(pos)) {
-            self.log("A monster is nearby — you stop exploring.");
+            self.log("A monster is nearby - you stop exploring.");
             return false;
         }
 
@@ -2738,7 +2738,7 @@ impl Game {
         self.autopilot = !self.autopilot;
         self.auto_cooldown = 0;
         if self.autopilot {
-            self.log("Autopilot engaged — explores every room and loots as it goes. Press A to stop.");
+            self.log("Autopilot engaged - explores every room and loots as it goes. Press A to stop.");
         } else {
             self.log("Autopilot disengaged.");
         }
