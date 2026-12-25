@@ -2,10 +2,10 @@
 
 | Part | License |
 |------|---------|
-| Rogue-rs code, levels and docs | [GPL v3](../../LICENSE), © 2026 SouthernCoder |
+| SouthernRogue code, levels and docs | [GPL v3](../../LICENSE), © 2026 SouthernCoder |
 | Rules, tables and level generation ported from Unix Rogue v5.4.2 | [BSD-style, 3 clauses](../../LICENSE-ROGUE.txt) |
 | Sprites in `rogue-cli/resources/rogue_tiles.png` | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| Program icon (`assets/icon/`, `rogue-web/web/favicon.png`) | © SouthernCoder, GPL v3 with the project |
+| Program icon (`assets/icon/`, `rogue-web/web/favicon.png`, `docs/images/southernrogue.png`) | © SouthernCoder, GPL v3 with the project |
 | Text characters in the same file | [MIT (bracket-lib)](../rogue-cli/resources/LICENSE-bracket-lib.txt) |
 | `rogue-web/web/mq_js_bundle.js` | MIT or Apache-2.0 (macroquad and miniquad) |
 

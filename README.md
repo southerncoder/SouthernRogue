@@ -1,4 +1,10 @@
-# SouthernRogue
+<p align="center">
+  <img src="docs/images/southernrogue.png" width="180" alt="The SouthernRogue token: a golden retriever in plate armor with a ruby pendant">
+</p>
+
+<h1 align="center">SouthernRogue</h1>
+
+<p align="center"><em>Into the Dungeons of Doom</em></p>
 
 A modern Rust take on **Rogue**, the 1980 dungeon crawler that named a genre. Explore the Dungeons of Doom, find the Amulet of Yendor on level 26, and try not to starve on the way.
 
@@ -11,7 +17,7 @@ It plays in a desktop window or in the browser, follows the rules of Unix Rogue 
 - **Classic play:** turn-based combat, hunger, traps, secret doors, and potions, scrolls, rings and wands
 - **Endless variety:** randomly generated levels mixed with hand-made ones
 - **Autopilot:** press `A` and a bot explores, fights and loots for you
-- **Themes:** classic, amber, green, cyberpunk and boxy, plus pixel-art tiles on the desktop
+- **Themes:** southern (the default), classic, amber, green, cyberpunk and boxy, plus pixel-art tiles on the desktop
 - **Easy to extend:** draw a level as text, list it in a file, and play it
 
 Saving a game is not supported yet, and a few items only print a message so far. [Gameplay](rogue-rs/docs/gameplay.md) lists which.
@@ -23,15 +29,15 @@ You need a recent stable [Rust toolchain](https://rustup.rs/) and a display with
 ```bash
 git clone https://github.com/southerncoder/SouthernRogue.git
 cd SouthernRogue/rogue-rs
-cargo run --release --bin rogue
+cargo run --release --bin southern-rogue
 ```
 
 Run it from `rogue-rs/`, where the game looks for its `assets/` folder.
 
 | To | Run |
 |---|---|
-| Watch the bot play | `cargo run --release --bin rogue -- --demo` |
-| Pick a theme | `cargo run --release --bin rogue -- --theme amber` (or `classic`, `green`, `cyberpunk`, `boxy`, `tiled`) |
+| Watch the bot play | `cargo run --release --bin southern-rogue -- --demo` |
+| Pick a theme | `cargo run --release --bin southern-rogue -- --theme amber` (or `southern`, the default, `classic`, `green`, `cyberpunk`, `boxy`, `tiled`) |
 | Try the browser version in a window | `cargo run --release -p rogue-web` |
 
 To run it in an actual browser, follow [Building and serving WASM](rogue-rs/docs/architecture.md#building-and-serving-wasm).

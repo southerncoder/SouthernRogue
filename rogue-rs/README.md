@@ -1,4 +1,4 @@
-# Rogue — Rust edition
+# SouthernRogue project guide
 
 A modern, data‑driven reimplementation of the classic dungeon crawler
 **Rogue**, written in Rust. The rules follow Unix **Rogue v5.4.2**; the original
@@ -19,9 +19,9 @@ It is built to be two things at once:
 
 ```bash
 cd rogue-rs
-cargo run --bin rogue                    # play
-cargo run --bin rogue -- --demo          # watch the autopilot bot play itself
-cargo run --bin rogue -- --theme amber   # classic, amber, green, cyberpunk, boxy or tiled
+cargo run --bin southern-rogue                    # play
+cargo run --bin southern-rogue -- --demo          # watch the autopilot bot play itself
+cargo run --bin southern-rogue -- --theme amber   # southern (default), classic, amber, green, cyberpunk, boxy or tiled
 cargo run -p rogue-web                   # the macroquad frontend, natively
 cargo test           # run the test suite (incl. the bot playthrough)
 cargo clippy         # lints
@@ -60,14 +60,14 @@ Requires a recent stable Rust toolchain and an OpenGL‑capable display
 | Start / restart   | `Enter`                                          |
 | Quit              | `Esc` (then confirm with `Y` / `Enter`)          |
 
-**Watch the bot play.** Press `A` in game (or launch with `cargo run --bin rogue -- --demo`)
+**Watch the bot play.** Press `A` in game (or launch with `cargo run --bin southern-rogue -- --demo`)
 to hand control to a pathfinding autopilot. It explores each level, fights what it
 sees, collects items, then heads for the down‑stairs, and grabs the Amulet when it
 reaches it — handy for demoing or sanity‑checking that a level is actually completable. The
 status line shows `[AUTO]` while it's driving; press `A` again to take over.
 
 **On-screen help.** The two bottom lines are always visible: a permanent key
-reminder (`hjkl/arrows:move  g:get  >:stairs  q:quaff  e:eat  r:read  i:inv  s:srch  ?:help`)
+reminder (`arrows:move  g:get  >:stairs  q:quaff  e:eat  r:read  i:inv  s:srch  ?:help`)
 and a context prompt that appears when you stand on something useful — e.g.
 stepping onto the down‑stairs (`>`) shows *"Press > to descend to the next
 level."* There are **no portals**: you change levels only via the `>` stairs.

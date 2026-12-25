@@ -23,12 +23,18 @@ pub enum GlyphStyle {
     Tiled,
 }
 
-/// Map colors that replace the usual ones in a multi-color theme.
+/// Title and highlight text colors of themes without their own.
+const HEADER: (u8, u8, u8) = (255, 220, 0);
+const ACCENT: (u8, u8, u8) = (0, 230, 230);
+
+/// Map and highlight colors that replace the usual ones in a multi-color theme.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct MapPalette {
     wall: (u8, u8, u8),
     floor: (u8, u8, u8),
     passage: (u8, u8, u8),
+    header: (u8, u8, u8),
+    accent: (u8, u8, u8),
 }
 
 /// Neon pink walls, bright blue passages, and a floor that stays in the background.
@@ -36,6 +42,17 @@ const CYBERPUNK: MapPalette = MapPalette {
     wall: (255, 0, 255),
     floor: (130, 95, 165),
     passage: (0, 255, 255),
+    header: HEADER,
+    accent: ACCENT,
+};
+
+/// The colors of the SouthernRogue token: gold walls, bronze floors and ruby passages.
+const SOUTHERN: MapPalette = MapPalette {
+    wall: (215, 160, 60),
+    floor: (175, 130, 90),
+    passage: (230, 65, 80),
+    header: (240, 185, 75),
+    accent: (240, 80, 90),
 };
 
 /// A rendering color theme.
@@ -54,7 +71,7 @@ pub struct Theme {
 }
 
 impl Theme {
-    /// Original multi-color palette (default).
+    /// Original multi-color palette.
     pub fn classic() -> Self {
         Self { tint: None, palette: None, glyph_style: GlyphStyle::Ascii }
     }
@@ -74,6 +91,11 @@ impl Theme {
         Self { tint: None, palette: Some(CYBERPUNK), glyph_style: GlyphStyle::Ascii }
     }
 
+    /// The gold, bronze and ruby of the SouthernRogue token (default).
+    pub fn southern() -> Self {
+        Self { tint: None, palette: Some(SOUTHERN), glyph_style: GlyphStyle::Ascii }
+    }
+
     /// PC/IBM style: CP437 box-drawing walls, green dot floors, gray passages.
     pub fn boxy() -> Self {
         Self { tint: None, palette: None, glyph_style: GlyphStyle::Boxy }
@@ -90,9 +112,11 @@ impl Theme {
             "amber"  => Self::amber(),
             "green"  => Self::green(),
             "cyberpunk" => Self::cyberpunk(),
+            "southern" => Self::southern(),
             "boxy"   => Self::boxy(),
             "tiled"  => Self::tiled(),
-            _        => Self::classic(),
+            "classic" => Self::classic(),
+            _        => Self::southern(),
         }
     }
 
@@ -141,13 +165,13 @@ impl Theme {
     pub fn fg(&self) -> RGB { self.apply((255, 255, 255)) }
 
     /// Header / accent highlight (yellow in classic mode).
-    pub fn header(&self) -> RGB { self.apply((255, 220, 0)) }
+    pub fn header(&self) -> RGB { self.apply(self.palette.map_or(HEADER, |p| p.header)) }
 
     /// Dimmed / secondary text (gray in classic mode).
     pub fn dim_ui(&self) -> RGB { self.apply((190, 190, 190)) }
 
     /// Cyan accent (used for special info lines in classic mode).
-    pub fn accent(&self) -> RGB { self.apply((0, 230, 230)) }
+    pub fn accent(&self) -> RGB { self.apply(self.palette.map_or(ACCENT, |p| p.accent)) }
 }
 
 #[cfg(test)]
@@ -164,5 +188,15 @@ mod tests {
         assert_eq!(neon.map_color(TileKind::SecretDoor, plain), neon.map_color(TileKind::Wall, plain));
         assert_eq!(neon.map_color(TileKind::StairsDown, plain), plain);
         assert_eq!(Theme::classic().map_color(TileKind::Wall, plain), plain);
+    }
+
+    #[test]
+    fn southern_has_its_own_map_and_highlight_colors() {
+        let southern = Theme::from_name("southern");
+        assert_eq!(southern.map_color(TileKind::Wall, (1, 2, 3)), (215, 160, 60));
+        assert_eq!(southern.header(), southern.apply((240, 185, 75)));
+        assert_eq!(southern.accent(), southern.apply((240, 80, 90)));
+        assert_eq!(Theme::classic().header(), Theme::classic().apply((255, 220, 0)));
+        assert_eq!(Theme::cyberpunk().accent(), Theme::classic().accent());
     }
 }

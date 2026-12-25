@@ -2,28 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Rogue-rs</title>
+  <title>SouthernRogue</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
-      background: #0d0d0d;
+      background: radial-gradient(circle at center, #3a0a0e 0%, #140405 70%) #140405;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
     }
     canvas {
       display: block;
-      border: 2px solid #3a3a3a;
-      box-shadow: 0 0 40px rgba(80, 120, 80, 0.25),
+      border: 3px solid #b5822e;
+      box-shadow: 0 0 40px rgba(215, 160, 60, 0.25),
                   0 0  8px rgba(0,   0,  0, 0.8);
     }
     #licenses {
       position: fixed; right: 10px; bottom: 6px;
-      color: #888; font: 12px monospace;
+      color: #c9a566; font: 12px monospace;
     }
+    header {
+      display: flex; align-items: center; gap: 12px; margin: 10px 0;
+      color: #f0b94b; font: 28px Georgia, "Times New Roman", serif; letter-spacing: 2px;
+    }
+    header img { width: 44px; height: 44px; }
     #err {
       color: #f55; background: #111; font-family: monospace; font-size: 13px;
       padding: 12px; white-space: pre; position: fixed; top: 0; left: 0;
@@ -33,6 +39,7 @@
 </head>
 <body>
   <div id="err"></div>
+  <header><img src="favicon.png" alt="" />SouthernRogue</header>
   <canvas id="glcanvas" tabindex="1" width="800" height="448"></canvas>
   <a id="licenses" href="licenses.txt" target="_blank" rel="noopener">Licenses</a>
   <script>
@@ -53,6 +60,6 @@
     };
   </script>
   <script src="mq_js_bundle.js?v=3"></script>
-  <script>load("rogue-web.wasm?v=202612251101");</script>
+  <script>load("rogue-web.wasm?v=202612251129");</script>
 </body>
 </html>

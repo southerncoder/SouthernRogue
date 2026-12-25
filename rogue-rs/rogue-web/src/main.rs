@@ -149,7 +149,7 @@ fn cp437_to_char(cp: u16) -> char {
 /// Compute the total pixel size needed for the window.
 pub fn window_conf() -> Conf {
     Conf {
-        window_title: "Rogue-rs".to_string(),
+        window_title: "SouthernRogue".to_string(),
         window_width:  (SCREEN_WIDTH  as f32 * CELL_W) as i32,
         window_height: (SCREEN_HEIGHT as f32 * CELL_H) as i32,
         icon: Some(miniquad::conf::Icon {

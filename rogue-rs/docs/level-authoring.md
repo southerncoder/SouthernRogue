@@ -119,7 +119,7 @@ Procedural((
    }
    ```
 4. Run `cargo test -p rogue-core` — the flood-fill test checks that the stairs are reachable in the first 8 dungeon levels. Row widths and spawn reachability are only checked for `entrance.ron` and `vault.ron`, so add your level to those tests in `rogue-core/src/gen.rs`.
-5. Run `cargo run --bin rogue` from `rogue-rs/` to play immediately (no recompile for assets on native).
+5. Run `cargo run --bin southern-rogue` from `rogue-rs/` to play immediately (no recompile for assets on native).
 6. Rebuild WASM if the level should appear in the browser: see [architecture.md](architecture.md#building-and-serving-wasm).
 
 ---

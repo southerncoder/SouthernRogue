@@ -1,4 +1,4 @@
-# Copilot Instructions — Rogue-rs
+# Copilot Instructions — SouthernRogue
 
 > Full docs: [`rogue-rs/docs/`](../rogue-rs/docs/) — architecture, level authoring, themes, gameplay, credits.
 
@@ -9,7 +9,7 @@
 Run all commands from `rogue-rs/` (the workspace root — assets are loaded relative to cwd).
 
 ```bash
-cargo run --bin rogue                        # bracket-lib desktop
+cargo run --bin southern-rogue                        # bracket-lib desktop
 cargo run -p rogue-web                       # macroquad desktop
 cargo test --workspace                       # full suite
 cargo test -p rogue-cli --test bot_playthrough bot_descends_from_the_first_level  # single test

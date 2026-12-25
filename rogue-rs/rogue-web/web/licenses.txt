@@ -1,7 +1,7 @@
-Rogue-rs, browser version: licenses and notices
+SouthernRogue, browser version: licenses and notices
 
 ==============================================================================
-Rogue-rs
+SouthernRogue
 ==============================================================================
 
 Copyright (C) 2026 SouthernCoder

@@ -229,7 +229,7 @@ impl Game {
             status: StatusEffects::default(),
             trap_kinds: Vec::new(),
             known_items: KnownItems::default(),
-            theme: Theme::classic(),
+            theme: Theme::southern(),
             sprite_themes: true,
             fb: FrameBuffer::new(SCREEN_WIDTH, SCREEN_HEIGHT),
         };
@@ -2068,21 +2068,53 @@ impl Game {
     }
 
     fn render_title(&mut self) {
-        self.fb.print_centered(8,  self.theme.header(), self.theme.bg(), "R O G U E");
-        self.fb.print_centered(10, self.theme.fg(),     self.theme.bg(), "a modern Rust reimplementation");
-        self.fb.print_centered(13, self.theme.header(), self.theme.bg(), "Press Enter to begin");
-        self.fb.print_centered(14, self.theme.fg(),     self.theme.bg(), "S: high scores");
-        self.fb.print_centered(16, self.theme.fg(),     self.theme.bg(), "Move: hjkl / yubn / arrows   Wait: .   Descend: >");
-        self.fb.print_centered(17, self.theme.fg(),     self.theme.bg(), "Pick up: g   Quaff: q   Eat: e   Read: r   Inventory: i   Quit: Esc");
-        self.fb.print_centered(19, self.theme.dim_ui(), self.theme.bg(), "Press ? in game for help   ·   A = autopilot bot");
+        self.fb.print_centered(3, self.theme.header(), self.theme.bg(), "S O U T H E R N   R O G U E");
+        self.fb.print_centered(5, self.theme.fg(),     self.theme.bg(), "Into the Dungeons of Doom");
+        self.fb.print_centered(7, self.theme.header(), self.theme.bg(), "Press Enter to begin");
+        self.fb.print_centered(8, self.theme.fg(),     self.theme.bg(), "S: high scores");
+
+        // Movement keys, placed around the player in the direction they go.
+        let (x, y) = (5, 12);
+        self.fb.print(x + 6, y - 1, self.theme.accent(), self.theme.bg(), "MOVE");
+        for (i, key) in ["Y", "K", "U", "H", "", "L", "B", "J", "N"].into_iter().enumerate() {
+            let (kx, ky) = (x + (i as i32 % 3) * 6, y + (i as i32 / 3) * 3);
+            if key.is_empty() {
+                self.fb.print(kx + 2, ky + 1, self.theme.header(), self.theme.bg(), "@");
+            } else {
+                self.render_key(kx, ky, key, "");
+            }
+        }
+        self.fb.print(x, y + 9, self.theme.dim_ui(), self.theme.bg(), "or the arrow keys");
+
+        let x = 30;
+        self.fb.print(x, y - 1, self.theme.accent(), self.theme.bg(), "ACTIONS");
+        let actions = [
+            ("G", "pick up"), ("Q", "quaff"),  ("E", "eat"),
+            ("R", "read"),    ("I", "items"),  ("S", "search"),
+            (".", "wait"),    (">", "stairs"), ("Esc", "quit"),
+        ];
+        for (i, (key, label)) in actions.into_iter().enumerate() {
+            self.render_key(x + (i as i32 % 3) * 16, y + (i as i32 / 3) * 3, key, label);
+        }
+
+        self.fb.print_centered(24, self.theme.dim_ui(), self.theme.bg(), "Press ? in game for help   ·   A = autopilot bot");
+    }
+
+    /// Draw a 5x3 keyboard key with its top left corner at (x, y), and a label beside it.
+    fn render_key(&mut self, x: i32, y: i32, key: &str, label: &str) {
+        for (row, line) in ["┌───┐", "│   │", "└───┘"].into_iter().enumerate() {
+            self.fb.print(x, y + row as i32, self.theme.dim_ui(), self.theme.bg(), line);
+        }
+        let kx = if key.len() > 1 { x + 1 } else { x + 2 };
+        self.fb.print(kx, y + 1, self.theme.header(), self.theme.bg(), key);
+        self.fb.print(x + 6, y + 1, self.theme.fg(), self.theme.bg(), label);
     }
 
     fn render_help(&mut self) {
         let lines = [
-            "Movement",
-            "  h j k l        left / down / up / right",
-            "  y u b n        diagonals",
-            "  arrows / numpad also work",
+            "Movement         y  k  u",
+            "                 h  @  l     arrows and numpad",
+            "                 b  j  n     also work",
             "",
             "Actions",
             "  .              wait one turn",
@@ -2109,7 +2141,7 @@ impl Game {
         let inner_w = lines.iter().map(|l| l.len()).max().unwrap_or(0) as i32;
         let pad = 2;
         let box_w = inner_w + pad * 2;
-        let box_h = lines.len() as i32 + 4; // title + blank + body + footer
+        let box_h = lines.len() as i32 + 5; // borders + title + blank + body + footer
         let x0 = (SCREEN_WIDTH - box_w) / 2;
         let y0 = (SCREEN_HEIGHT - box_h) / 2;
 
@@ -2222,7 +2254,7 @@ impl Game {
     }
 
     fn render_message_log(&mut self) {
-        const PANEL_LINES: usize = 16;
+        const PANEL_LINES: usize = 15;
         let box_w = 60i32;
         let box_h = 20i32;
         let x0 = (SCREEN_WIDTH - box_w) / 2;
@@ -2241,12 +2273,11 @@ impl Game {
         if self.log.is_empty() {
             self.fb.print(tx, y0 + 3, self.theme.dim_ui(), self.theme.bg(), "(no messages yet)");
         } else {
-            let msgs: Vec<&String> = self.log.iter().rev().collect();
-            let start = self.log_scroll.min(msgs.len().saturating_sub(1));
-            for (i, msg) in msgs.iter().skip(start).take(PANEL_LINES).enumerate() {
-                let max_chars = (box_w - pad * 2 - 1) as usize;
-                let display = if msg.len() > max_chars { &msg[..max_chars] } else { msg.as_str() };
-                self.fb.print(tx, y0 + 3 + i as i32, self.theme.fg(), self.theme.bg(), display);
+            let start = self.log_scroll.min(self.log.len().saturating_sub(1));
+            let max_chars = (box_w - pad * 2 - 1) as usize;
+            let rows = self.log.iter().rev().skip(start).flat_map(|msg| wrap_text(msg, max_chars));
+            for (i, row) in rows.take(PANEL_LINES).enumerate() {
+                self.fb.print(tx, y0 + 3 + i as i32, self.theme.fg(), self.theme.bg(), row);
             }
         }
         self.fb.print(
@@ -2347,13 +2378,14 @@ impl Game {
     }
 
 
-    /// Switch to next theme in rotation: classic → amber → green → cyberpunk → boxy → tiled
+    /// Switch to next theme in rotation: classic → amber → green → cyberpunk → southern → boxy → tiled
     fn theme_switch(&mut self) {
         let new_theme = match self.theme.name() {
             "classic"  => Theme::amber(),
             "amber"    => Theme::green(),
             "green"    => Theme::cyberpunk(),
-            "cyberpunk"=> Theme::boxy(),
+            "cyberpunk"=> Theme::southern(),
+            "southern" => Theme::boxy(),
             "boxy" if self.sprite_themes => Theme::tiled(),
             "tiled"    => Theme::classic(),
             _          => Theme::classic(),
@@ -2458,25 +2490,21 @@ impl Game {
         self.fb.set(x0,             y0 + BOX_H - 1, self.theme.dim_ui(), self.theme.bg(), '+');
         self.fb.set(x0 + BOX_W - 1, y0 + BOX_H - 1, self.theme.dim_ui(), self.theme.bg(), '+');
 
-        let msgs: Vec<String> = self.log
-            .iter()
-            .rev()
-            .take(4)
-            .map(|s| s.clone())
-            .collect::<Vec<_>>()
-            .into_iter()
-            .rev()
-            .collect();
+        // The newest messages that fit as a whole, oldest first.
+        const ROWS: usize = (BOX_H - 2) as usize;
+        let mut rows: Vec<(String, bool)> = Vec::new();
+        for (age, msg) in self.log.iter().rev().enumerate() {
+            let lines = wrap_text(msg, CONTENT_W);
+            if age > 0 && rows.len() + lines.len() > ROWS {
+                break;
+            }
+            rows.splice(0..0, lines.into_iter().map(|line| (line, age == 0)));
+        }
 
-        let total = msgs.len();
-        for (i, msg) in msgs.iter().enumerate() {
-            let display = if msg.len() > CONTENT_W { &msg[..CONTENT_W] } else { msg.as_str() };
-            let fg = if i + 1 == total {
-                self.theme.accent()
-            } else {
-                self.theme.dim_ui()
-            };
-            self.fb.print(tx, y0 + 1 + i as i32, fg, self.theme.bg(), display);
+        for (i, (row, newest)) in rows.iter().take(ROWS).enumerate() {
+            // Most recent message bright, older ones muted.
+            let fg = if *newest { self.theme.accent() } else { self.theme.dim_ui() };
+            self.fb.print(tx, y0 + 1 + i as i32, fg, self.theme.bg(), row);
         }
     }
 
@@ -2521,7 +2549,7 @@ impl Game {
             footer_row,
             self.theme.dim_ui(),
             self.theme.bg(),
-            "hjkl/arrows:move  g:get  >:stairs  q:quaff  e:eat  r:read  i:inv  s:srch  ?:help",
+            "arrows:move  g:get  >:stairs  q:quaff  e:eat  r:read  i:inv  s:srch  ?:help",
         );
     }
 
@@ -2882,7 +2910,6 @@ impl Game {
                 }
             }
             Mode::MessageLog => {
-                const PANEL_LINES: usize = 16;
                 match action {
                     Some(GameAction::ScrollUp | GameAction::Char('k')) => {
                         if self.log_scroll > 0 {
@@ -2890,7 +2917,8 @@ impl Game {
                         }
                     }
                     Some(GameAction::ScrollDown | GameAction::Char('j')) => {
-                        let max_scroll = self.log.len().saturating_sub(PANEL_LINES);
+                        // Wrapped messages take several lines, so allow scrolling to the last one.
+                        let max_scroll = self.log.len().saturating_sub(1);
                         if self.log_scroll < max_scroll {
                             self.log_scroll += 1;
                         }
@@ -2934,6 +2962,29 @@ impl Game {
 }
 
 // --- Free helpers -----------------------------------------------------------
+
+/// Split `text` into lines of at most `width` characters, breaking between
+/// words. Lines after the first are indented by one space.
+fn wrap_text(text: &str, width: usize) -> Vec<String> {
+    let mut lines = Vec::new();
+    let mut line = String::new();
+    for word in text.split_whitespace() {
+        if !line.trim().is_empty() && line.chars().count() + 1 + word.chars().count() > width {
+            lines.push(std::mem::replace(&mut line, " ".to_string()));
+        } else if !line.is_empty() {
+            line.push(' ');
+        }
+        line.push_str(word);
+        // A word too long for a line of its own is split.
+        while line.chars().count() > width {
+            let rest = line.chars().skip(width).collect();
+            lines.push(line.chars().take(width).collect());
+            line = rest;
+        }
+    }
+    lines.push(line);
+    lines
+}
 
 /// Total experience at which `level` starts: 0, 10, 20, 40, 80, ...
 fn xp_for_level(level: i32) -> i32 {
@@ -3302,9 +3353,10 @@ mod tests {
     #[test]
     fn slash_changes_colors_while_playing() {
         let mut g = Game::new();
+        assert_eq!(g.theme.name(), "southern");
         g.mode = Mode::Playing;
         g.tick(Some(GameAction::ThemeSwitch));
-        assert_eq!(g.theme.name(), "amber");
+        assert_eq!(g.theme.name(), "boxy");
         assert!(g.mode == Mode::Playing);
     }
 
@@ -3664,6 +3716,22 @@ mod tests {
         assert!(!g.known_items.is_known("potion of healing"));
         g.known_items.identify("potion of healing");
         assert!(g.known_items.is_known("potion of healing"));
+    }
+
+    #[test]
+    fn long_messages_wrap_between_words() {
+        assert_eq!(
+            wrap_text("Welcome to the Dungeons of Doom! Find the Amulet of Yendor.", 34),
+            ["Welcome to the Dungeons of Doom!", " Find the Amulet of Yendor."]
+        );
+        assert_eq!(wrap_text("You hit the bat.", 34), ["You hit the bat."]);
+        assert_eq!(wrap_text("abcdefgh", 3), ["abc", "def", "gh"]);
+        assert_eq!(wrap_text("", 10), [""]);
+        let msg = "Autopilot engaged - explores every room and loots as it goes. Press A to stop.";
+        let lines = wrap_text(msg, 34);
+        assert!(lines.iter().all(|l| l.chars().count() <= 34));
+        let words: Vec<&str> = lines.iter().flat_map(|l| l.split_whitespace()).collect();
+        assert_eq!(words.join(" "), msg);
     }
 
     #[test]
