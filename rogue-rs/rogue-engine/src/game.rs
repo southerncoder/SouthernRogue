@@ -2385,6 +2385,7 @@ impl Game {
                     } else {
                         tile_render(self.map.tile(p))
                     };
+                    color = self.theme.map_color(self.map.tile(p), color);
                     if !self.map.is_visible(p) {
                         color = dim(color);
                     }

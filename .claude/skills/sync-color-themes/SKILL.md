@@ -5,7 +5,7 @@ description: Add or change color themes or tile, item and monster colors in rogu
 
 # Color Themes
 
-Paths are relative to `rogue-rs/`. A `Theme` is a tint plus a glyph style, not a palette. Colors are written as `(u8, u8, u8)`; `Theme::apply` tints them. The engine's version returns a tuple and the CLI's returns bracket-lib `RGB`, so the files differ in types but must agree on values.
+Paths are relative to `rogue-rs/`. A `Theme` is an optional tint, an optional `MapPalette` (wall, floor and passage colors) and a glyph style. Colors are written as `(u8, u8, u8)`; `Theme::apply` tints them. The engine's version returns a tuple and the CLI's returns bracket-lib `RGB`, so the files differ in types but must agree on values.
 
 ## Add a theme
 
@@ -13,7 +13,7 @@ Paths are relative to `rogue-rs/`. A `Theme` is a tint plus a glyph style, not a
 2. Engine only: add it to `Theme::name()`, which identifies a tinted theme by its tint, so the tint must be unique. Then add it to the rotation in `theme_switch` in `rogue-engine/src/game.rs`.
 3. The CLI has no in-game switching; `--theme <name>` works through `from_name`.
 
-`cyberpunk` currently exists only in the engine.
+For a theme with its own map colors instead of a tint, give it a `MapPalette`, as `cyberpunk` does, and recognize it in `Theme::name()`.
 
 ## Change colors
 

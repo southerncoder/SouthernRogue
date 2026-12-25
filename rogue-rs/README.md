@@ -21,7 +21,7 @@ It is built to be two things at once:
 cd rogue-rs
 cargo run --bin rogue                    # play
 cargo run --bin rogue -- --demo          # watch the autopilot bot play itself
-cargo run --bin rogue -- --theme amber   # classic, amber, green, boxy or tiled
+cargo run --bin rogue -- --theme amber   # classic, amber, green, cyberpunk, boxy or tiled
 cargo run -p rogue-web                   # the macroquad frontend, natively
 cargo test           # run the test suite (incl. the bot playthrough)
 cargo clippy         # lints

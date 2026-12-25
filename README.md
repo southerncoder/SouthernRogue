@@ -11,7 +11,7 @@ It plays in a desktop window or in the browser, follows the rules of Unix Rogue 
 - **Classic play:** turn-based combat, hunger, traps, secret doors, and potions, scrolls, rings and wands
 - **Endless variety:** randomly generated levels mixed with hand-made ones
 - **Autopilot:** press `A` and a bot explores, fights and loots for you
-- **Themes:** classic, amber, green and boxy, plus pixel-art tiles on the desktop and cyberpunk in the browser
+- **Themes:** classic, amber, green, cyberpunk and boxy, plus pixel-art tiles on the desktop
 - **Easy to extend:** draw a level as text, list it in a file, and play it
 
 Saving a game is not supported yet, and a few items only print a message so far. [Gameplay](rogue-rs/docs/gameplay.md) lists which.
@@ -31,7 +31,7 @@ Run it from `rogue-rs/`, where the game looks for its `assets/` folder.
 | To | Run |
 |---|---|
 | Watch the bot play | `cargo run --release --bin rogue -- --demo` |
-| Pick a theme | `cargo run --release --bin rogue -- --theme amber` (or `classic`, `green`, `boxy`, `tiled`) |
+| Pick a theme | `cargo run --release --bin rogue -- --theme amber` (or `classic`, `green`, `cyberpunk`, `boxy`, `tiled`) |
 | Try the browser version in a window | `cargo run --release -p rogue-web` |
 
 To run it in an actual browser, follow [Building and serving WASM](rogue-rs/docs/architecture.md#building-and-serving-wasm).

@@ -107,7 +107,7 @@ bracket-lib desktop frontend. It does not depend on `rogue-engine`; it carries i
 - `game.rs` — **nearly identical to `rogue-engine/src/game.rs`** with the BTerm API instead of FrameBuffer
 - `components.rs`, `scores.rs`, `theme.rs` — counterparts of the engine files (`theme.rs` returns bracket-lib `RGB`)
 
-Every gameplay change must be made in both `game.rs` files. Known difference: only the engine has the `cyberpunk` theme and in-game theme switching.
+Every gameplay change must be made in both `game.rs` files. Known difference: only the engine has in-game theme switching.
 
 ### CLI vs Engine API differences
 

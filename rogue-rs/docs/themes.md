@@ -14,7 +14,7 @@ The `rogue-cli` has a parallel `theme.rs` that returns bracket-lib `RGB`; keep c
 | `classic` | ASCII | none (white) |
 | `amber` | ASCII | (255, 180, 60) |
 | `green` | ASCII | (80, 255, 80) |
-| `cyberpunk` (engine only) | ASCII | (255, 0, 255) |
+| `cyberpunk` | ASCII | none; own map colors (see below) |
 | `boxy` | CP437 box-drawing | none |
 | `tiled` | Pixel-art sprites | none |
 
@@ -57,6 +57,8 @@ Defined in `tile_render()` and `boxy_tile_render()` in `game.rs` (both files):
 | Door | `+` | (210, 165, 85) |
 | StairsDown/Up | `>`/`<` | (255, 255, 255) |
 | Trap | `^` | (255, 110, 110) |
+
+**Cyberpunk theme** replaces these through `Theme::map_color()`: walls and doors (255, 0, 255), floors (130, 95, 165), passages (0, 255, 255).
 
 **Boxy theme** uses CP437 box-drawing characters:
 

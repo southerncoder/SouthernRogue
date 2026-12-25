@@ -6,9 +6,11 @@
 //! luminance, so gameplay cues (bright vs. dim tiles, remembered vs. visible)
 //! remain legible.  The **boxy** theme uses CP437 box-drawing characters for
 //! room walls, middle-dot floors, and light-shade passage tiles — matching
-//! the PC/IBM-style screenshot from the legacy Retro Rogue Collection.
+//! the PC/IBM-style screenshot from the legacy Retro Rogue Collection.  The
+//! **cyberpunk** theme recolors walls, floors and passages in neon.
 
 use bracket_lib::prelude::RGB;
+use rogue_core::map::TileKind;
 
 /// Whether to use standard ASCII glyphs or CP437 box-drawing glyphs.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -21,6 +23,21 @@ pub enum GlyphStyle {
     Tiled,
 }
 
+/// Map colors that replace the usual ones in a multi-color theme.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct MapPalette {
+    wall: (u8, u8, u8),
+    floor: (u8, u8, u8),
+    passage: (u8, u8, u8),
+}
+
+/// Neon pink walls, bright blue passages, and a floor that stays in the background.
+const CYBERPUNK: MapPalette = MapPalette {
+    wall: (255, 0, 255),
+    floor: (130, 95, 165),
+    passage: (0, 255, 255),
+};
+
 /// A rendering color theme.
 ///
 /// Construct one of the named themes with [`Theme::classic`], [`Theme::amber`],
@@ -30,6 +47,8 @@ pub struct Theme {
     /// `None` → classic multi-colour mode.
     /// `Some(tint)` → monochrome: every color is mapped to `luminance * tint`.
     tint: Option<(u8, u8, u8)>,
+    /// Replaces the wall, floor and passage colors when set.
+    palette: Option<MapPalette>,
     /// Controls tile and player glyph selection.
     pub glyph_style: GlyphStyle,
 }
@@ -37,27 +56,32 @@ pub struct Theme {
 impl Theme {
     /// Original multi-color palette (default).
     pub fn classic() -> Self {
-        Self { tint: None, glyph_style: GlyphStyle::Ascii }
+        Self { tint: None, palette: None, glyph_style: GlyphStyle::Ascii }
     }
 
     /// Amber phosphor CRT — everything tinted warm amber.
     pub fn amber() -> Self {
-        Self { tint: Some((255, 180, 60)), glyph_style: GlyphStyle::Ascii }
+        Self { tint: Some((255, 180, 60)), palette: None, glyph_style: GlyphStyle::Ascii }
     }
 
     /// Green phosphor CRT — everything tinted green.
     pub fn green() -> Self {
-        Self { tint: Some((80, 255, 80)), glyph_style: GlyphStyle::Ascii }
+        Self { tint: Some((80, 255, 80)), palette: None, glyph_style: GlyphStyle::Ascii }
+    }
+
+    /// Neon walls and passages over a dark floor.
+    pub fn cyberpunk() -> Self {
+        Self { tint: None, palette: Some(CYBERPUNK), glyph_style: GlyphStyle::Ascii }
     }
 
     /// PC/IBM style: CP437 box-drawing walls, green dot floors, gray passages.
     pub fn boxy() -> Self {
-        Self { tint: None, glyph_style: GlyphStyle::Boxy }
+        Self { tint: None, palette: None, glyph_style: GlyphStyle::Boxy }
     }
 
     /// Pixel-art tile sprites from the legacy Retro Rogue Collection tileset.
     pub fn tiled() -> Self {
-        Self { tint: None, glyph_style: GlyphStyle::Tiled }
+        Self { tint: None, palette: None, glyph_style: GlyphStyle::Tiled }
     }
 
     /// Look up a theme by name (case-insensitive); unknown names fall back to classic.
@@ -65,6 +89,7 @@ impl Theme {
         match name.to_ascii_lowercase().as_str() {
             "amber"  => Self::amber(),
             "green"  => Self::green(),
+            "cyberpunk" => Self::cyberpunk(),
             "boxy"   => Self::boxy(),
             "tiled"  => Self::tiled(),
             _        => Self::classic(),
@@ -86,6 +111,16 @@ impl Theme {
                     (l * tint.2 as f32) as u8,
                 )
             }
+        }
+    }
+
+    /// The untinted color for a map tile: the theme's own, or else `default`.
+    pub fn map_color(&self, tile: TileKind, default: (u8, u8, u8)) -> (u8, u8, u8) {
+        match (self.palette, tile) {
+            (Some(p), TileKind::Wall | TileKind::SecretDoor | TileKind::Door) => p.wall,
+            (Some(p), TileKind::Floor) => p.floor,
+            (Some(p), TileKind::Passage) => p.passage,
+            _ => default,
         }
     }
 
@@ -115,3 +150,19 @@ impl Theme {
     pub fn accent(&self) -> RGB { self.apply((0, 230, 230)) }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cyberpunk_colors_the_map_and_other_themes_keep_theirs() {
+        let plain = (1, 2, 3);
+        let neon = Theme::from_name("cyberpunk");
+        assert_eq!(neon.map_color(TileKind::Wall, plain), (255, 0, 255));
+        assert_eq!(neon.map_color(TileKind::Passage, plain), (0, 255, 255));
+        // A secret door must look exactly like the wall around it.
+        assert_eq!(neon.map_color(TileKind::SecretDoor, plain), neon.map_color(TileKind::Wall, plain));
+        assert_eq!(neon.map_color(TileKind::StairsDown, plain), plain);
+        assert_eq!(Theme::classic().map_color(TileKind::Wall, plain), plain);
+    }
+}

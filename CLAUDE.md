@@ -55,7 +55,7 @@ rogue-core ──┬── rogue-engine ── rogue-web   (macroquad; native + 
 
 `bot_playthrough` only exercises the rogue-cli copy.
 
-Only the engine has the `cyberpunk` theme and in-game theme switching (`/`; in the CLI `/` opens help).
+Only the engine has in-game theme switching (`/`; in the CLI `/` opens help).
 
 When `Game::in_menu()` is true, `rogue-web` sends letters as `GameAction::Char` instead of commands, so every non-`Playing` mode must handle `Char`.
 
