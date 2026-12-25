@@ -22,4 +22,4 @@ Run from `rogue-rs/`, in Bash.
    python -m http.server 8081 --directory rogue-web/web/
    ```
 
-The copied `.wasm` is gitignored, so committing does not publish it. This skill only prepares `rogue-web/web/`; uploading it to a host is a separate step.
+The copied `.wasm` is gitignored, so committing does not publish it. This skill only prepares `rogue-web/web/`; uploading it to a host is a separate step. Upload `licenses.txt` too, and update it when dependencies change.

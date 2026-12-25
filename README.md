@@ -89,9 +89,9 @@ Found a bug or have an idea? [Open an issue](https://github.com/southerncoder/So
 
 - **Rogue** was created by Michael Toy, Ken Arnold and Glenn Wichman.
 - The **[Retro Rogue Collection](https://github.com/mikeyk730/Rogue-Collection)** by Mike Kaminski ([@mikeyk730](https://github.com/mikeyk730)) preserves the original versions and was the reference for this project.
-- The pixel-art tiles come from that collection, which credits its tilesets to [DawnHack](http://dragondeplatino.deviantart.com/art/DawnHack-NetHack-3-4-3-UnNetHack-5-1-0-416312313) by DragonDePlatino, used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- The pixel-art tiles come from that collection, which credits its tilesets to [DawnHack](http://dragondeplatino.deviantart.com/art/DawnHack-NetHack-3-4-3-UnNetHack-5-1-0-416312313) by DragonDePlatino, used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). DawnHack uses the palette by DawnBringer.
 - SouthernRogue is by [SouthernCoder](https://github.com/southerncoder), built with AI coding agents.
 
 ## License
 
-The code is under the [MIT License](LICENSE). Rules and tables ported from Unix Rogue remain under [its own BSD-style license](LICENSE-ROGUE.txt). See [credits and licenses](rogue-rs/docs/credits-and-licenses.md) for the rest.
+Copyright © 2026 SouthernCoder. The code is free software under the [GNU General Public License v3](LICENSE), without any warranty: you may use, change and share it, but if you distribute a modified version or a build, you must offer its source under the same license. Rules and tables ported from Unix Rogue remain under [its own BSD-style license](LICENSE-ROGUE.txt), and the pixel-art tiles under CC BY 3.0. If you share a copy or a build, include those notices. See [credits and licenses](rogue-rs/docs/credits-and-licenses.md) for the rest.

@@ -5,8 +5,10 @@ members = ["rogue-core", "rogue-engine", "rogue-cli", "rogue-web"]
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-license = "MIT"
-authors = ["Rogue Collection contributors"]
+# BSD-3-Clause covers the rules and tables ported from Unix Rogue.
+license = "GPL-3.0-only AND BSD-3-Clause"
+authors = ["SouthernCoder"]
+repository = "https://github.com/southerncoder/SouthernRogue"
 
 [workspace.dependencies]
 bracket-lib = "0.8"

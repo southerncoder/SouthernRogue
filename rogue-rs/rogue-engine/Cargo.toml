@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
+repository.workspace = true
 description = "Platform-neutral game loop, state machine, and renderer for the modern Rust Rogue."
 
 [dependencies]

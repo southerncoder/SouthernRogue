@@ -2,8 +2,9 @@
 name = "rogue-cli"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+license = "GPL-3.0-only AND BSD-3-Clause AND CC-BY-3.0" # CC-BY-3.0: resources/rogue_tiles.png
 authors.workspace = true
+repository.workspace = true
 description = "bracket-lib terminal frontend for the modern Rust Rogue."
 
 [dependencies]

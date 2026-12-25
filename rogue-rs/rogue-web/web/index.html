@@ -19,6 +19,10 @@
       box-shadow: 0 0 40px rgba(80, 120, 80, 0.25),
                   0 0  8px rgba(0,   0,  0, 0.8);
     }
+    #licenses {
+      position: fixed; right: 10px; bottom: 6px;
+      color: #888; font: 12px monospace;
+    }
     #err {
       color: #f55; background: #111; font-family: monospace; font-size: 13px;
       padding: 12px; white-space: pre; position: fixed; top: 0; left: 0;
@@ -29,6 +33,7 @@
 <body>
   <div id="err"></div>
   <canvas id="glcanvas" tabindex="1" width="800" height="448"></canvas>
+  <a id="licenses" href="licenses.txt" target="_blank" rel="noopener">Licenses</a>
   <script>
     // Pre-declare globals that mq_js_bundle.js's quad_net plugin assigns to
     // without a var/let declaration (causes ReferenceError in strict mode).
