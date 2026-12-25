@@ -152,6 +152,11 @@ pub fn window_conf() -> Conf {
         window_title: "Rogue-rs".to_string(),
         window_width:  (SCREEN_WIDTH  as f32 * CELL_W) as i32,
         window_height: (SCREEN_HEIGHT as f32 * CELL_H) as i32,
+        icon: Some(miniquad::conf::Icon {
+            small:  *include_bytes!("../../assets/icon/icon-16.rgba"),
+            medium: *include_bytes!("../../assets/icon/icon-32.rgba"),
+            big:    *include_bytes!("../../assets/icon/icon-64.rgba"),
+        }),
         ..Default::default()
     }
 }

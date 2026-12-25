@@ -1,11 +1,24 @@
 //! bracket-lib terminal frontend for the modern Rust Rogue.
 
 use bracket_lib::prelude::*;
+use glutin::window::Icon;
 
 use rogue_cli::game::{Game, SCREEN_HEIGHT, SCREEN_WIDTH};
 use rogue_cli::theme::Theme;
 
 embedded_resource!(TILE_FONT, "../resources/rogue_tiles.png");
+
+/// Show the program icon on the game window and in the taskbar.
+fn set_window_icon() {
+    let rgba = include_bytes!("../../assets/icon/icon-64.rgba").to_vec();
+    let backend = BACKEND.lock();
+    if let (Ok(icon), Some(context)) = (Icon::from_rgba(rgba, 64, 64), &backend.context_wrapper) {
+        let window = context.wc.window();
+        #[cfg(windows)]
+        glutin::platform::windows::WindowExtWindows::set_taskbar_icon(window, Some(icon.clone()));
+        window.set_window_icon(Some(icon));
+    }
+}
 
 fn main() -> BError {
     let args: Vec<String> = std::env::args().collect();
@@ -37,6 +50,8 @@ fn main() -> BError {
             .with_dimensions(SCREEN_WIDTH, SCREEN_HEIGHT)
             .build()?
     };
+
+    set_window_icon();
 
     let mut game = Game::new();
 
