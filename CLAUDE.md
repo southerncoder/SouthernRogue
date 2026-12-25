@@ -79,3 +79,5 @@ Game code uses `(u8, u8, u8)` tuples, not bracket-lib `RGB`. The exception is th
 ## Docs
 
 `rogue-rs/docs/` covers architecture, gameplay, level authoring, themes and credits.
+
+Task skills live in `.agents/skills/`, with identical copies in `.claude/skills/` for Claude Code. Edit both.
