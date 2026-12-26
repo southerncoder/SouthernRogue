@@ -10,7 +10,7 @@ A modern Rust take on **Rogue**, the 1980 dungeon crawler that named a genre. Ex
 
 It plays in a desktop window or in the browser, follows the rules of Unix Rogue v5.4.2, and keeps its levels, monsters and items in plain data files you can edit.
 
-![The first level, whose rooms spell out ROGUE, in the boxy theme](docs/images/rogue-boxy.png)
+![The first level, whose rooms spell out ROGUE, in the southern theme](docs/images/rogue-southern.png)
 
 ## Features
 
