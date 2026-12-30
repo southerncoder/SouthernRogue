@@ -57,7 +57,7 @@ impl KnownItems {
     }
 }
 
-/// The whole game state handed to bracket-lib each tick.
+/// The whole game state handed to the frontend each tick.
 pub struct Game {
     world: World,
     map: Map,

@@ -38,7 +38,6 @@ Run it from `rogue-rs/`, where the game looks for its `assets/` folder.
 |---|---|
 | Watch the bot play | `cargo run --release --bin southern-rogue -- --demo` |
 | Pick a theme | `cargo run --release --bin southern-rogue -- --theme amber` (or `southern`, the default, `classic`, `green`, `cyberpunk`, `boxy`, `tiled`) |
-| Try the new desktop version, which will replace this one | `cargo run --release -p rogue-web` (takes the same options) |
 
 To run it in an actual browser, follow [Building and serving WASM](rogue-rs/docs/architecture.md#building-and-serving-wasm).
 
@@ -82,10 +81,7 @@ cargo clippy --workspace
 |---|---|
 | `rogue-core` | Rules, maps, level generation and data loading |
 | `rogue-engine` | The game itself, independent of any display |
-| `rogue-web` | Browser and new desktop frontend for the engine, using [macroquad](https://github.com/not-fl3/macroquad) |
-| `rogue-cli` | Current desktop frontend, using [bracket-lib](https://github.com/amethyst/bracket-lib) |
-
-`rogue-cli` has its own copy of the game, so gameplay changes must be made in both `rogue-engine` and `rogue-cli`.
+| `rogue-web` | Desktop and browser frontend for the engine, using [macroquad](https://github.com/not-fl3/macroquad) |
 
 More detail: [project guide](rogue-rs/README.md) · [architecture](rogue-rs/docs/architecture.md) · [gameplay](rogue-rs/docs/gameplay.md) · [levels](rogue-rs/docs/level-authoring.md) · [themes](rogue-rs/docs/themes.md)
 

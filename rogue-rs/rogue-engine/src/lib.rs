@@ -1,9 +1,9 @@
 //! Platform-neutral game engine for the modern Rust Rogue reimplementation.
 //!
 //! This crate contains the complete game loop, state machine, ECS, rendering
-//! abstraction, and supporting types.  It has **no** dependency on bracket-lib
-//! or any other windowing/input library so it can compile to any target,
-//! including wasm32-unknown-unknown.
+//! abstraction, and supporting types.  It has **no** dependency on any
+//! windowing/input library so it can compile to any target, including
+//! wasm32-unknown-unknown.
 //!
 //! # Entry point
 //! The primary surface is [`game::Game`]:

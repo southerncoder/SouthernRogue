@@ -9,12 +9,11 @@ SouthernRogue is a data-driven Rust reimplementation of Rogue. Unix Rogue v5.4.2
 Run everything from `rogue-rs/`: the game loads `assets/` and writes `rogue_scores.json` relative to the cwd.
 
 ```bash
-cargo run --bin southern-rogue                    # bracket-lib desktop build
+cargo run --bin southern-rogue                    # desktop build (macroquad)
 cargo run --bin southern-rogue -- --demo          # start with the autopilot playing
 cargo run --bin southern-rogue -- --theme tiled   # southern (default) | classic | amber | green | cyberpunk | boxy | tiled
-cargo run --release -p rogue-web         # macroquad desktop build, set to replace the bracket-lib one; same options
 cargo test --workspace
-cargo test -p rogue-cli --test bot_playthrough bot_descends_from_the_first_level   # single integration test
+cargo test -p rogue-engine --test bot_playthrough bot_descends_from_the_first_level   # single integration test
 cargo test -p rogue-engine ring_names_round_trip                                   # single unit test
 cargo clippy --workspace
 ```
@@ -23,7 +22,7 @@ WASM build and deploy (Bash syntax):
 
 ```bash
 RUSTFLAGS="-C link-arg=--allow-undefined" cargo build --release -p rogue-web --target wasm32-unknown-unknown
-cp target/wasm32-unknown-unknown/release/rogue-web.wasm rogue-web/web/
+cp target/wasm32-unknown-unknown/release/southern-rogue.wasm rogue-web/web/rogue-web.wasm
 # bump the ?v= cache-buster on rogue-web.wasm in rogue-web/web/index.html
 python -m http.server 8081 --directory rogue-web/web/
 ```
@@ -33,35 +32,20 @@ Without that `RUSTFLAGS`, linking fails on Rust 1.98 with undefined symbols (`gl
 ## Architecture
 
 ```
-rogue-core ──┬── rogue-engine ── rogue-web   (macroquad; native + WASM)
-             └── rogue-cli                   (bracket-lib; native)
+rogue-core ── rogue-engine ── rogue-web   (macroquad; native + WASM)
 ```
 
 - **rogue-core**: rules, map, level generation and RON data. No ECS or rendering.
 - **rogue-engine**: the whole game (hecs ECS world, `Mode` state machine, turn loop, autopilot, UI) behind `Game::tick(Option<GameAction>) -> &FrameBuffer`. Frontends translate keys to `GameAction` and blit the 80×28 framebuffer.
-- **rogue-web**: a thin frontend over rogue-engine: key mapping and repeat in `keys.rs`, the main loops and the WASM entropy source in `main.rs`, and drawing in `browser.rs` (WASM: macroquad's font, 10×16 cells) and `desktop.rs` (native: the tile sheet from `rogue-cli/resources`, 16×16 cells, `--theme`, `--demo`).
-- **rogue-cli**: does **not** depend on rogue-engine. It has its own copies of `game.rs`, `components.rs`, `scores.rs` and `theme.rs`.
+- **rogue-web**: the only frontend: the package builds the `southern-rogue` binary for desktop, and the same source compiles to `rogue-web.wasm` for the browser. Key mapping and repeat in `keys.rs`, the main loops and the WASM entropy source in `main.rs`, drawing in `browser.rs` (WASM: macroquad's font, 10×16 cells) and `desktop.rs` (native: `resources/rogue_tiles.png`, 16×16 cells, `--theme`, `--demo`).
 
-### Gameplay changes go in both `game.rs` files
-
-`rogue-engine/src/game.rs` and `rogue-cli/src/game.rs` hold nearly identical logic, so apply every gameplay change (and its unit tests) to both. The other duplicated modules need the same care. The differences are input and drawing:
-
-| | rogue-engine | rogue-cli |
-|---|---|---|
-| Input | `Option<GameAction>` | `ctx.key` (`VirtualKeyCode`) |
-| Set cell | `self.fb.set(x, y, fg, bg, ch)` | `ctx.set(x, y, fg, bg, to_cp437(ch))` |
-| Print | `self.fb.print(x, y, fg, bg, s)` | `ctx.print_color(x, y, fg, bg, s)` |
-| Box | `self.fb.draw_box(x, y, w, h, fg, bg)` | `ctx.draw_box(x, y, w-1, h-1, fg, bg)` |
-
-Each copy has its own `bot_playthrough` tests.
-
-Only the engine has in-game theme switching (`/`; in the CLI `/` opens help).
+All gameplay logic lives in `rogue-engine/src/game.rs` (single copy). The desktop and browser builds share it.
 
 When `Game::in_menu()` is true, `rogue-web` sends letters as `GameAction::Char` instead of commands, so every non-`Playing` mode must handle `Char`.
 
 ### Colors
 
-Game code uses `(u8, u8, u8)` tuples, not bracket-lib `RGB`. The exception is the CLI's `theme.rs`, whose methods convert to `RGB` for drawing. Keep color values in sync between the two `theme.rs` files.
+Game code uses `(u8, u8, u8)` tuples throughout.
 
 ### Assets
 
@@ -76,6 +60,7 @@ Game code uses `(u8, u8, u8)` tuples, not bracket-lib `RGB`. The exception is th
 - After `cargo update`, check that `cargo tree -p rogue-web --target wasm32-unknown-unknown -e normal` lists no `wasm-bindgen`, and update `rogue-web/web/licenses.txt`.
 - Guard `std::fs` use in rogue-engine with `#[cfg(not(target_arch = "wasm32"))]`. Scores do not persist in the browser.
 - The browser build must not include the tile sheet, so it sets `sprite_themes = false` to skip the `tiled` theme. Its font also lacks box-drawing characters, so `browser.rs` draws those it knows as lines (`box_arms`). For the native build, map new characters in `char_index` in `desktop.rs`.
+- The package is named `rogue-web` (the site expects `rogue-web/web/rogue-web.wasm`), but its binary is `southern-rogue`, so `cargo run --release --bin southern-rogue` works for the desktop build. The WASM build therefore writes `southern-rogue.wasm`, which is copied and renamed to `rogue-web.wasm`.
 
 ## Docs
 

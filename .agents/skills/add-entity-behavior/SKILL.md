@@ -5,7 +5,7 @@ description: Add or change how monsters, items, traps or status effects behave i
 
 # Add Entity Behavior
 
-Paths are relative to `rogue-rs/`. Components are plain data; all behavior lives in methods on `Game` in `game.rs`. `rogue-cli` has its own copy of both files, so **every step applies to `rogue-engine/src/` and `rogue-cli/src/`** (see the `sync-gameplay-logic` skill).
+Paths are relative to `rogue-rs/`. Components are plain data in `rogue-engine/src/components.rs`; all behavior lives in methods on `Game` in `rogue-engine/src/game.rs`.
 
 ## Where things go
 
@@ -29,4 +29,4 @@ Monster stats and flags are in `assets/monsters.ron`; item names and spawn weigh
 
 ## Finish
 
-Add unit tests to both `game.rs` files (`quiet_game()` gives a level with only the player), update `docs/gameplay.md`, and run `cargo test --workspace`.
+Add unit tests to `rogue-engine/src/game.rs` (`quiet_game()` gives a level with only the player), update `docs/gameplay.md`, and run `cargo test --workspace`.

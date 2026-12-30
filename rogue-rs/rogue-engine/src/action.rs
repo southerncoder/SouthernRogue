@@ -1,6 +1,6 @@
 //! Platform-neutral input actions.
 //!
-//! Each frontend (bracket-lib, macroquad, …) translates its own key type into
+//! The frontend (macroquad) translates its own key type into
 //! one of these intent-level actions before calling [`crate::game::Game::tick`].
 
 /// A single player intent, translated from a physical key event.

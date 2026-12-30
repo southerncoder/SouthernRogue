@@ -1,7 +1,7 @@
 //! macroquad frontend for rogue-engine — runs natively and in the browser via WASM.
 //!
-//! Run native:      `cargo run --release -p rogue-web -- [--theme <name>] [--demo]`
-//! Build WASM:      `cargo build -p rogue-web --target wasm32-unknown-unknown`
+//! Run native:      `cargo run --release --bin southern-rogue -- [--theme <name>] [--demo]`
+//! Build WASM:      `cargo build --release -p rogue-web --target wasm32-unknown-unknown` (copy `southern-rogue.wasm` to `web/rogue-web.wasm`)
 //! Serve (any):     serve `rogue-web/web/` with a static-file server and open index.html
 
 use macroquad::prelude::*;

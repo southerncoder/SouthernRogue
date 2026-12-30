@@ -20,6 +20,3 @@ updates:
         versions: [">=0.3"]
       - dependency-name: rand
         versions: [">=0.9"]
-      # Must match the version bracket-lib uses, or the window loses its icon
-      - dependency-name: glutin
-        versions: [">=0.30"]

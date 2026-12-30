@@ -43,9 +43,7 @@ Each item shows an action hint:
 
 Weapons and armor go into the pack when picked up. Using one equips it, and the old piece takes its place in the pack, keeping its enchantments. `t` throws the first spare weapon in the pack.
 
-Key translation:
-- rogue-engine: `char_to_inv_idx(char, scroll) -> Option<usize>`
-- rogue-cli: `vk_to_inv_idx(VirtualKeyCode, scroll) -> Option<usize>`
+Key translation: the frontend maps arrows and numpad keys in `rogue-web/src/keys.rs`; the engine turns the resulting `GameAction` into `char_to_inv_idx(char, scroll) -> Option<usize>`.
 
 ---
 
@@ -62,7 +60,7 @@ Priority each turn:
 5. **Collect** — walk to nearest revealed floor item
 6. **Descend** — head to Amulet of Yendor or down-stairs
 
-Demo mode: `cargo run --bin southern-rogue -- --demo` starts immediately with autopilot, as does `cargo run --release -p rogue-web -- --demo`.
+Demo mode: `cargo run --bin southern-rogue -- --demo` starts immediately with autopilot.
 
 ---
 

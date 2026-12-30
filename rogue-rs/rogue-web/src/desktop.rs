@@ -20,7 +20,7 @@ pub const WINDOW_W: f32 = WIDTH + 2.0 * MARGIN;
 pub const WINDOW_H: f32 = HEIGHT + 2.0 * MARGIN;
 
 /// Cells are in CP437 order, except 128-169, which hold the sprites.
-const SHEET: &[u8] = include_bytes!("../../rogue-cli/resources/rogue_tiles.png");
+const SHEET: &[u8] = include_bytes!("../resources/rogue_tiles.png");
 const SHEET_COLUMNS: u16 = 16;
 
 /// Seconds between ticks without a key press. The autopilot's speed depends on it.

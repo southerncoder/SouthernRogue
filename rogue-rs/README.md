@@ -22,7 +22,6 @@ cd rogue-rs
 cargo run --bin southern-rogue                    # play
 cargo run --bin southern-rogue -- --demo          # watch the autopilot bot play itself
 cargo run --bin southern-rogue -- --theme amber   # southern (default), classic, amber, green, cyberpunk, boxy or tiled
-cargo run --release -p rogue-web         # the new macroquad desktop version (same options)
 cargo test           # run the test suite (incl. the bot playthrough)
 cargo clippy         # lints
 ```
@@ -31,7 +30,7 @@ cargo clippy         # lints
 > If the dungeon files are missing, the game uses the copy embedded in the binary.
 
 Requires a recent stable Rust toolchain and an OpenGL‑capable display
-(rendering uses [`bracket-lib`](https://github.com/amethyst/bracket-lib)).
+(rendering uses [`macroquad`](https://github.com/not-fl3/macroquad)).
 
 ---
 
@@ -54,7 +53,7 @@ Requires a recent stable Rust toolchain and an OpenGL‑capable display
 | Inventory         | `i` (then a letter to use, wield or wear)        |
 | Message log       | `m`                                              |
 | High scores       | `S` (title and end screens)                      |
-| Change colors     | `/` (`rogue-web` only; opens help in `southern-rogue`) |
+| Change colors     | `/` (desktop and browser; `?` shows help)         |
 | Show help         | `?` (any key closes it)                          |
 | Autopilot bot     | `A` (toggle — a pathfinding bot plays for you)   |
 | Start / restart   | `Enter`                                          |
@@ -210,15 +209,10 @@ rogue-rs/
 ├─ rogue-engine/    # the whole game behind Game::tick(), drawing to a FrameBuffer
 │  ├─ game.rs       #   world building, turn loop, combat, UI
 │  └─ components.rs #   hecs ECS components
-├─ rogue-web/       # macroquad frontend for rogue-engine (native + WASM)
-└─ rogue-cli/       # bracket-lib desktop frontend, with its own copy of the game
-   ├─ components.rs
-   └─ game.rs
+└─ rogue-web/       # macroquad frontend for rogue-engine (native + WASM)
 ```
 
-- **Engine:** [`bracket-lib`](https://github.com/amethyst/bracket-lib)
-  (terminal rendering) for the current desktop build,
-  [`macroquad`](https://github.com/not-fl3/macroquad) for the web build and the new desktop build.
+- **Renderer:** [`macroquad`](https://github.com/not-fl3/macroquad) for both the desktop and the browser build.
 - **ECS:** [`hecs`](https://github.com/Ralith/hecs).
 - **Content:** [`serde`](https://serde.rs/) + [`ron`](https://github.com/ron-rs/ron).
 
@@ -245,8 +239,7 @@ Highlights:
 - The example dungeon (incl. fixed levels) parses, resolves and builds.
 - A headless **autopilot bot** plays the real dungeon end‑to‑end: one test
   proves it can descend from the first level, another that it pushes several
-  levels deep. (See `tests/bot_playthrough.rs`
-  in `rogue-engine` and `rogue-cli`.)
+  levels deep. (See `rogue-engine/tests/bot_playthrough.rs`.)
 
 ---
 

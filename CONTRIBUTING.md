@@ -20,7 +20,6 @@ cargo clippy --workspace
 Before you open a pull request:
 
 - Run the tests and clippy.
-- Make gameplay changes in both `rogue-engine/src/game.rs` and `rogue-cli/src/game.rs`. The desktop game has its own copy.
 - Keep to the rules of Unix Rogue 5.4.2, or say why you changed them.
 - Add a test for a bug you fix.
 - Say if you used an AI coding agent. That is fine here, but check its work yourself.

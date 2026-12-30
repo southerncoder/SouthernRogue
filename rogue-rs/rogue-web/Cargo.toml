@@ -5,10 +5,10 @@ edition.workspace = true
 license = "GPL-3.0-only AND BSD-3-Clause AND CC-BY-3.0" # CC-BY-3.0: the tile sheet in native builds
 authors.workspace = true
 repository.workspace = true
-description = "macroquad web/native frontend for rogue-engine (WASM-ready)."
+description = "SouthernRogue desktop (macroquad) and browser frontend for rogue-engine."
 
 [[bin]]
-name = "rogue-web"
+name = "southern-rogue"
 path = "src/main.rs"
 
 [dependencies]
