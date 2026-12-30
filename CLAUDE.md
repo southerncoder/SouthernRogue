@@ -12,7 +12,7 @@ Run everything from `rogue-rs/`: the game loads `assets/` and writes `rogue_scor
 cargo run --bin southern-rogue                    # bracket-lib desktop build
 cargo run --bin southern-rogue -- --demo          # start with the autopilot playing
 cargo run --bin southern-rogue -- --theme tiled   # southern (default) | classic | amber | green | cyberpunk | boxy | tiled
-cargo run -p rogue-web                   # macroquad frontend, native
+cargo run --release -p rogue-web         # macroquad desktop build, set to replace the bracket-lib one; same options
 cargo test --workspace
 cargo test -p rogue-cli --test bot_playthrough bot_descends_from_the_first_level   # single integration test
 cargo test -p rogue-engine ring_names_round_trip                                   # single unit test
@@ -39,7 +39,7 @@ rogue-core ──┬── rogue-engine ── rogue-web   (macroquad; native + 
 
 - **rogue-core**: rules, map, level generation and RON data. No ECS or rendering.
 - **rogue-engine**: the whole game (hecs ECS world, `Mode` state machine, turn loop, autopilot, UI) behind `Game::tick(Option<GameAction>) -> &FrameBuffer`. Frontends translate keys to `GameAction` and blit the 80×28 framebuffer.
-- **rogue-web**: a thin frontend over rogue-engine: key mapping and repeat in `keys.rs`, drawing and the WASM entropy source in `main.rs`.
+- **rogue-web**: a thin frontend over rogue-engine: key mapping and repeat in `keys.rs`, the main loops and the WASM entropy source in `main.rs`, and drawing in `browser.rs` (WASM: macroquad's font, 10×16 cells) and `desktop.rs` (native: the tile sheet from `rogue-cli/resources`, 16×16 cells, `--theme`, `--demo`).
 - **rogue-cli**: does **not** depend on rogue-engine. It has its own copies of `game.rs`, `components.rs`, `scores.rs` and `theme.rs`.
 
 ### Gameplay changes go in both `game.rs` files
@@ -53,7 +53,7 @@ rogue-core ──┬── rogue-engine ── rogue-web   (macroquad; native + 
 | Print | `self.fb.print(x, y, fg, bg, s)` | `ctx.print_color(x, y, fg, bg, s)` |
 | Box | `self.fb.draw_box(x, y, w, h, fg, bg)` | `ctx.draw_box(x, y, w-1, h-1, fg, bg)` |
 
-`bot_playthrough` only exercises the rogue-cli copy.
+Each copy has its own `bot_playthrough` tests.
 
 Only the engine has in-game theme switching (`/`; in the CLI `/` opens help).
 
@@ -75,7 +75,7 @@ Game code uses `(u8, u8, u8)` tuples, not bracket-lib `RGB`. The exception is th
 - Keep `getrandom` on `features = ["custom"]`. `"js"` pulls in wasm-bindgen, which conflicts with miniquad's JS glue.
 - `Cargo.lock` holds `ahash` at 0.8.12 because later versions pull wasm-bindgen into the web build. After `cargo update`, run `cargo update -p ahash --precise 0.8.12` and update `rogue-web/web/licenses.txt`.
 - Guard `std::fs` use in rogue-engine with `#[cfg(not(target_arch = "wasm32"))]`. Scores do not persist in the browser.
-- The web frontend has no sprite sheet, so it sets `sprite_themes = false` to skip the `tiled` theme. Its font also lacks box-drawing characters, so `main.rs` draws those it knows as lines (`box_arms`).
+- The browser build must not include the tile sheet, so it sets `sprite_themes = false` to skip the `tiled` theme. Its font also lacks box-drawing characters, so `browser.rs` draws those it knows as lines (`box_arms`). For the native build, map new characters in `char_index` in `desktop.rs`.
 
 ## Docs
 

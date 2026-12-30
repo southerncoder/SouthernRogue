@@ -19,7 +19,7 @@ The `rogue-cli` has a parallel `theme.rs` that returns bracket-lib `RGB`; keep c
 | `boxy` | CP437 box-drawing | none |
 | `tiled` | Pixel-art sprites | none |
 
-In `rogue-web`, press `/` to cycle themes (`tiled` is skipped, as there is no sprite sheet). `southern` is the default. For `southern-rogue`, choose one at startup with `--theme amber`. In code, set `game.theme = Theme::from_name("amber")`.
+In `rogue-web`, press `/` to cycle themes. The browser version skips `tiled`, as it has no sprite sheet. `southern` is the default. On the desktop, `southern-rogue` and `rogue-web` both take a theme at startup, as in `--theme amber`. In code, set `game.theme = Theme::from_name("amber")`.
 
 ---
 

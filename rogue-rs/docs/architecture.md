@@ -128,8 +128,14 @@ Every gameplay change must be made in both `game.rs` files. Known difference: on
 
 macroquad frontend; entry point for both native and WASM builds.
 
-- `src/main.rs` — `#[macroquad::main(window_conf)]`, WASM entropy backend, framebuffer blitter
+- `src/main.rs` — `#[macroquad::main(window_conf)]`, one main loop for each target, WASM entropy backend
 - `src/keys.rs` — `InputState` with hold-to-repeat (200 ms delay, 60 ms repeat interval)
+- `src/browser.rs` — browser drawing: macroquad's font, 10×16 pixels per cell, 800×448 canvas
+- `src/desktop.rs` — native drawing and the `--theme` and `--demo` options
+- `build.rs` — icon and name of the Windows executable
+
+### Desktop drawing
+Text and sprites come from `rogue-cli/resources/rogue_tiles.png`, which is embedded in native builds only. The game is drawn at 1280×448 (16×16 per cell), then scaled to the window with its proportions kept and a small black border. Without key presses the game ticks 30 times a second whatever the display's refresh rate, because the autopilot's speed depends on it. The browser ticks once per frame.
 
 ### WASM entropy
 `getrandom` with `features = ["custom"]` (NOT `"js"` — that pulls wasm-bindgen which conflicts with miniquad). Custom backend registered with `register_custom_getrandom!` in `main.rs`, seeded from miniquad's `now()` JS import + XorShift-64.

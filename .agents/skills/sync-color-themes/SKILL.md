@@ -20,6 +20,6 @@ For a theme with its own map colors instead of a tint, give it a `MapPalette`, a
 - Text colors (`fg`, `header`, `dim_ui`, `accent`): both `theme.rs` files.
 - Map, item and monster colors (`tile_render`, `boxy_tile_render`, `item_render`, `monster_color`): both `game.rs` files.
 
-New glyphs may be missing from the browser font: handle them in `printable` or `box_arms` in `rogue-web/src/main.rs`.
+New glyphs need handling in `rogue-web`: in `printable` or `box_arms` in `src/browser.rs` if the browser font lacks them, and in `char_index` in `src/desktop.rs`.
 
 Finish by updating `docs/themes.md` and running `cargo test --workspace`.
