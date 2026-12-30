@@ -100,7 +100,7 @@ Playing ←──────────────────┐
 
 ## rogue-web
 
-macroquad frontend for both desktop and browser. The package is `rogue-web`; its binary is `southern-rogue` on desktop, and the same source builds `rogue-web.wasm` for the browser.
+macroquad frontend for both desktop and browser. The package is `rogue-web`; its binary is `southern-rogue` on desktop, and the same source builds `southern-rogue.wasm` for the browser, copied to `rogue-web/web/rogue-web.wasm`.
 
 - `src/main.rs` — `#[macroquad::main(window_conf)]`, one main loop for each target, WASM entropy backend
 - `src/keys.rs` — `InputState` with hold-to-repeat (200 ms delay, 60 ms repeat interval)

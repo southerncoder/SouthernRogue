@@ -2786,7 +2786,7 @@ impl Game {
         }
     }
 
-    /// Start the game straight into a watchable autopilot run (CLI `--demo`).
+    /// Start the game straight into a watchable autopilot run (the desktop `--demo` option).
     pub fn start_demo(&mut self) {
         self.mode = Mode::Playing;
         self.autopilot = true;

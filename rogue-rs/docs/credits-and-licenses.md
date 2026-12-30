@@ -31,6 +31,6 @@ The **[Retro Rogue Collection](https://github.com/mikeyk730/Rogue-Collection)** 
 
 ## Rust crates
 
-The direct dependencies are hecs, macroquad, serde, ron, rand and getrandom (MIT or Apache-2.0). Indirect ones also use other permissive licenses.
+The direct dependencies are hecs, macroquad, serde, serde_json, ron, rand and getrandom (MIT or Apache-2.0). Build dependencies (winresource) and indirect ones also use other permissive licenses.
 
 The notices for the browser version are in `rogue-web/web/licenses.txt`, which must be uploaded with the game. A desktop build shared with others needs access to its source code, `LICENSE`, `LICENSE-ROGUE.txt`, this file and the notices of its own crates.

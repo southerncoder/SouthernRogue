@@ -47,7 +47,7 @@ result = (l * tint.r, l * tint.g, l * tint.b)
 
 ## Map tile colors
 
-Defined in `tile_render()` and `boxy_tile_render()` in `game.rs` (both files):
+Defined in `tile_render()` and `boxy_tile_render()` in `rogue-engine/src/game.rs`:
 
 | Tile | Glyph | Color |
 |------|-------|-------|
@@ -138,4 +138,4 @@ The tiled theme uses `rogue_tiles.png` (256×256, 16×16 per glyph). Sprite indi
 | 168 | Weapon `)` |
 | 169 | Armor `[` |
 
-`tiled_entity_glyph(ch)` maps entity render glyphs to sprite indices. `tiled_tile_render(tile)` maps `TileKind` to indices. These are `u16` values passed to `ctx.set()` / `fb.set_raw()`.
+`tiled_entity_glyph(ch)` maps entity render glyphs to sprite indices. `tiled_tile_render(tile)` maps `TileKind` to indices. These are `u16` values passed to `FrameBuffer::set_raw()`.
