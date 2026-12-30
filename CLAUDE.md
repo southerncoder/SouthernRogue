@@ -73,7 +73,7 @@ Game code uses `(u8, u8, u8)` tuples, not bracket-lib `RGB`. The exception is th
 ### WASM constraints
 
 - Keep `getrandom` on `features = ["custom"]`. `"js"` pulls in wasm-bindgen, which conflicts with miniquad's JS glue.
-- `Cargo.lock` holds `ahash` at 0.8.12 because later versions pull wasm-bindgen into the web build. After `cargo update`, run `cargo update -p ahash --precise 0.8.12` and update `rogue-web/web/licenses.txt`.
+- After `cargo update`, check that `cargo tree -p rogue-web --target wasm32-unknown-unknown -e normal` lists no `wasm-bindgen`, and update `rogue-web/web/licenses.txt`.
 - Guard `std::fs` use in rogue-engine with `#[cfg(not(target_arch = "wasm32"))]`. Scores do not persist in the browser.
 - The browser build must not include the tile sheet, so it sets `sprite_themes = false` to skip the `tiled` theme. Its font also lacks box-drawing characters, so `browser.rs` draws those it knows as lines (`box_arms`). For the native build, map new characters in `char_index` in `desktop.rs`.
 

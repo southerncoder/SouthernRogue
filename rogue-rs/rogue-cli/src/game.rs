@@ -242,7 +242,7 @@ impl Game {
         // Clear everything that isn't the player (every entity has a Position).
         let stale: Vec<Entity> = self
             .world
-            .query::<&Position>()
+            .query::<(Entity, &Position)>()
             .iter()
             .map(|(e, _)| e)
             .filter(|&e| e != self.player)
@@ -488,7 +488,7 @@ impl Game {
     }
 
     fn entity_at(&self, p: Point) -> Option<Entity> {
-        for (e, pos) in self.world.query::<&Position>().iter() {
+        for (e, pos) in self.world.query::<(Entity, &Position)>().iter() {
             if pos.0 == p && e != self.player {
                 return Some(e);
             }
@@ -497,7 +497,7 @@ impl Game {
     }
 
     fn monster_at(&self, p: Point) -> Option<Entity> {
-        for (e, (pos, _)) in self.world.query::<(&Position, &Monster)>().iter() {
+        for (e, (pos, _)) in self.world.query::<(Entity, (&Position, &Monster))>().iter() {
             if pos.0 == p {
                 return Some(e);
             }
@@ -702,7 +702,7 @@ impl Game {
 
         let ppos = self.player_pos();
         let target: Option<Entity> = {
-            let candidates: Vec<(Entity, Point)> = self.world.query::<(&Position, &Monster)>().iter()
+            let candidates: Vec<(Entity, Point)> = self.world.query::<(Entity, (&Position, &Monster))>().iter()
                 .map(|(e, (p, _))| (e, p.0))
                 .collect();
             let mut nearest: Option<(i32, Entity)> = None;
@@ -765,7 +765,7 @@ impl Game {
         let ppos = self.player_pos();
 
         // Stop if any monster is visible
-        let monster_positions: Vec<Point> = self.world.query::<(&Position, &Monster)>().iter()
+        let monster_positions: Vec<Point> = self.world.query::<(Entity, (&Position, &Monster))>().iter()
             .map(|(_, (p, _))| p.0)
             .collect();
         if monster_positions.iter().any(|&pos| self.map.is_visible(pos)) {
@@ -996,7 +996,7 @@ impl Game {
                 let player_pos = self.player_pos();
                 let target = {
                     let candidates: Vec<(Entity, i32)> = self.world
-                        .query::<(&Position, &Monster)>()
+                        .query::<(Entity, (&Position, &Monster))>()
                         .iter()
                         .filter_map(|(e, (pos, _))| {
                             if !self.map.is_visible(pos.0) { return None; }
@@ -1140,7 +1140,7 @@ impl Game {
             let player_pos = self.player_pos();
             let target = {
                 let mut best: Option<(Entity, i32)> = None;
-                for (e, pos) in self.world.query::<&Position>().iter()
+                for (e, pos) in self.world.query::<(Entity, &Position)>().iter()
                     .filter(|(e, _)| *e != self.player)
                     .map(|(e, p)| (e, p.0))
                     .collect::<Vec<_>>()
@@ -1652,7 +1652,7 @@ impl Game {
     }
 
     fn apply_aggravate(&mut self) {        let mut count = 0;
-        for (_e, m) in self.world.query::<&mut Monster>().iter() {
+        for m in self.world.query::<&mut Monster>().iter() {
             m.awake = true;
             m.mean = true;
             count += 1;
@@ -1851,7 +1851,7 @@ impl Game {
         let ppos = self.player_pos();
         let movers: Vec<Entity> = self
             .world
-            .query::<&Monster>()
+            .query::<(Entity, &Monster)>()
             .iter()
             .map(|(e, _)| e)
             .collect();
@@ -2411,7 +2411,7 @@ impl Game {
         }
 
         // Entities, only where currently visible.
-        for (e, (pos, r)) in self.world.query::<(&Position, &Renderable)>().iter() {
+        for (e, (pos, r)) in self.world.query::<(Entity, (&Position, &Renderable))>().iter() {
             if self.map.is_visible(pos.0) {
                 if self.theme.use_tiled() {
                     // Use raw tile indices so entity sprites don't conflict with text glyphs.
@@ -2557,7 +2557,7 @@ impl Game {
 
     /// Final-resort target: Amulet of Yendor if present, otherwise the stairs.
     fn auto_target(&self) -> Option<Point> {
-        for (_e, (pos, item)) in self.world.query::<(&Position, &Item)>().iter() {
+        for (pos, item) in self.world.query::<(&Position, &Item)>().iter() {
             if matches!(item.kind, ItemKind::Amulet) {
                 return Some(pos.0);
             }
@@ -2597,7 +2597,7 @@ impl Game {
     fn nearest_floor_item(&self) -> Option<Point> {
         let here = self.player_pos();
         let mut best: Option<(i32, Point)> = None;
-        for (e, pos) in self.world.query::<&Position>().iter() {
+        for (e, pos) in self.world.query::<(Entity, &Position)>().iter() {
             if e == self.player { continue; }
             let p = pos.0;
             if !self.map.is_revealed(p) { continue; }
@@ -2660,7 +2660,7 @@ impl Game {
             // Find visible monsters once for both branches below.
             let visible_monsters: Vec<Point> = self
                 .world
-                .query::<(&Position, &Monster)>()
+                .query::<(Entity, (&Position, &Monster))>()
                 .iter()
                 .filter_map(|(_, (pos, _))| {
                     if self.map.is_visible(pos.0) { Some(pos.0) } else { None }
@@ -3677,7 +3677,7 @@ mod tests {
     fn quiet_game() -> Game {
         let mut g = Game::new();
         g.mode = Mode::Playing;
-        let others: Vec<Entity> = g.world.query::<&Position>().iter()
+        let others: Vec<Entity> = g.world.query::<(Entity, &Position)>().iter()
             .map(|(e, _)| e).filter(|&e| e != g.player).collect();
         for e in others {
             let _ = g.world.despawn(e);
