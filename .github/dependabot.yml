@@ -1,0 +1,28 @@
+# Kept quiet on purpose: one grouped pull request a month, plus major updates.
+# Security updates are separate and come as soon as they are found.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /rogue-rs
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    # Leave new releases a week to prove themselves
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    # These must stay in step with other parts of the game; see CLAUDE.md and the Cargo.toml notes
+    ignore:
+      # Later versions bring wasm-bindgen into the web build
+      - dependency-name: ahash
+        versions: [">=0.8.13"]
+      # The web build registers its random numbers with getrandom 0.2, which rand 0.8 uses
+      - dependency-name: getrandom
+        versions: [">=0.3"]
+      - dependency-name: rand
+        versions: [">=0.9"]
+      # Must match the version bracket-lib uses, or the window loses its icon
+      - dependency-name: glutin
+        versions: [">=0.30"]
