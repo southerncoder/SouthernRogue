@@ -78,9 +78,9 @@ loop {
 | ECS components | `components.rs` | `Position`, `Renderable`, `Stats`, `Monster`, `Item`, `BlocksTile`, … |
 
 ### ECS (hecs)
-- Library: [`hecs`](https://github.com/Ralith/hecs) 0.10
+- Library: [`hecs`](https://github.com/Ralith/hecs) 0.11
 - Player entity stored as `game.player: Entity`
-- Query pattern: `self.world.query::<(&Position, &Monster)>().iter()`
+- Query pattern: `self.world.query::<(&Position, &Monster)>().iter()`, or `query::<(Entity, &Position)>()` when the entity is needed
 - Component types in `components.rs` — `rogue-cli` has an identical copy
 
 ### Mode state machine
