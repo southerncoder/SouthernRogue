@@ -10,7 +10,7 @@ Run all commands from `rogue-rs/` (the workspace root — assets are loaded rela
 
 ```bash
 cargo run --bin southern-rogue                        # bracket-lib desktop
-cargo run -p rogue-web                       # macroquad desktop
+cargo run --release -p rogue-web             # macroquad desktop, set to replace the bracket-lib one
 cargo test --workspace                       # full suite
 cargo test -p rogue-cli --test bot_playthrough bot_descends_from_the_first_level  # single test
 cargo clippy --workspace
@@ -61,7 +61,8 @@ Game code uses `(u8, u8, u8)` tuples — never bracket-lib `RGB`. Only the metho
 | ECS components | `rogue-engine/src/components.rs` |
 | Color themes | `rogue-engine/src/theme.rs` / `rogue-cli/src/theme.rs` |
 | Dungeon + level embed | `rogue-core/src/gen/defs.rs` |
-| Web key input | `rogue-web/src/keys.rs` |
+| macroquad key input | `rogue-web/src/keys.rs` |
+| macroquad drawing | `rogue-web/src/browser.rs` (WASM) / `rogue-web/src/desktop.rs` (native) |
 | Dungeon definition | `assets/dungeon.ron` |
 | Level files | `assets/levels/*.ron` |
 

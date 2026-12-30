@@ -5,8 +5,8 @@
 | SouthernRogue code, levels and docs | [GPL v3](../../LICENSE), © 2026 SouthernCoder |
 | Rules, tables and level generation ported from Unix Rogue v5.4.2 | [BSD-style, 3 clauses](../../LICENSE-ROGUE.txt) |
 | Sprites in `rogue-cli/resources/rogue_tiles.png` | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| Program icon (`assets/icon/`, `rogue-web/web/favicon.png`, `docs/images/southernrogue.png`) | © SouthernCoder, GPL v3 with the project |
 | Text characters in the same file | [MIT (bracket-lib)](../rogue-cli/resources/LICENSE-bracket-lib.txt) |
+| Program icon (`assets/icon/`, `rogue-web/web/favicon.png`, `docs/images/southernrogue.png`) | © SouthernCoder, GPL v3 with the project |
 | `rogue-web/web/mq_js_bundle.js` | MIT or Apache-2.0 (macroquad and miniquad) |
 
 ## Original Rogue
@@ -22,6 +22,8 @@ The combat, level generation, monsters, items and constants in `rogue-core` and 
 The sprites (cells 128-169 of the sheet) are from [DawnHack](https://opengameart.org/content/16x16-dawnhack-roguelike-tileset) by **DragonDePlatino**, using the palette by **DawnBringer**. They were adapted for Rogue in the Retro Rogue Collection (`tilemap_v4.bmp`), which used them under CC BY 3.0. Here they were rearranged into a new sheet. The artist's page now offers the set under CC BY 4.0.
 
 The text characters are bracket-lib's `terminal8x8.png`, enlarged to 16x16.
+
+Both desktop versions, `southern-rogue` and the native `rogue-web`, embed the sheet, so its notices go with either. The browser version does not contain it.
 
 ## Retro Rogue Collection
 

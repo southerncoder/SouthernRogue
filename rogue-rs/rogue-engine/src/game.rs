@@ -3947,6 +3947,14 @@ mod tests {
     }
 
     #[test]
+    fn scores_return_to_the_screen_they_were_opened_from() {
+        let mut g = quiet_game();
+        g.mode = Mode::Dead;
+        g.open_scores();
+        assert!(g.mode == Mode::Scores && g.scores_return == Mode::Dead);
+    }
+
+    #[test]
     fn a_finished_game_cannot_be_resumed_through_the_scores() {
         let mut g = quiet_game();
         g.sprite_themes = false;

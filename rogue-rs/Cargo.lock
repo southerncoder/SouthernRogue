@@ -1647,6 +1647,7 @@ dependencies = [
  "getrandom",
  "macroquad",
  "rogue-engine",
+ "winresource",
 ]
 
 [[package]]

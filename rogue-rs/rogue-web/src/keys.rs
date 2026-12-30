@@ -22,6 +22,9 @@ const REPEATABLE: &[KeyCode] = &[
     KeyCode::Kp4,   KeyCode::Kp6,   KeyCode::Kp8,  KeyCode::Kp2,
     KeyCode::Kp7,   KeyCode::Kp9,   KeyCode::Kp1,  KeyCode::Kp3,
     KeyCode::Period, KeyCode::Tab,
+    // Searching usually takes several turns.
+    #[cfg(not(target_arch = "wasm32"))]
+    KeyCode::S,
 ];
 
 /// Keys that auto-repeat in menus: only the ones that scroll.

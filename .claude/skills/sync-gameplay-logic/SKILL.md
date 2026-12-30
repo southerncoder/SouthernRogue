@@ -23,7 +23,7 @@ Paths are relative to `rogue-rs/`. `rogue-cli` does not depend on `rogue-engine`
    - Update `render_help` in both. The help panel already fills the screen height, so combine lines instead of adding one.
 3. On screens other than the dungeon, `rogue-web` sends letters as `GameAction::Char` (see `Game::in_menu`), so new menus must handle `Char`.
 4. In the engine, guard `std::fs` with `#[cfg(not(target_arch = "wasm32"))]`.
-5. Add the same unit tests to both `game.rs` files and run `cargo test --workspace`. The `bot_playthrough` tests only cover the CLI copy.
+5. Add the same unit tests to both `game.rs` files and run `cargo test --workspace`. Each copy has its own `bot_playthrough` tests.
 6. Compare the copies and check that only input, drawing and known differences remain:
    ```bash
    diff --strip-trailing-cr rogue-cli/src/game.rs rogue-engine/src/game.rs
