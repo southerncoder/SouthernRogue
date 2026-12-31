@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["rogue-core", "rogue-engine", "rogue-cli", "rogue-web"]
+members = ["rogue-core", "rogue-engine", "rogue-web"]
 
 [workspace.package]
 version = "0.1.0"
@@ -11,7 +11,6 @@ authors = ["SouthernCoder"]
 repository = "https://github.com/southerncoder/SouthernRogue"
 
 [workspace.dependencies]
-bracket-lib = "0.8"
 hecs = "0.11"
 serde = { version = "1", features = ["derive"] }
 ron = "0.12"

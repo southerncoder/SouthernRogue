@@ -1,8 +1,7 @@
 //! Visual color themes for the Rogue renderer.
 //!
-//! This module is a platform-neutral copy of the one in `rogue-cli` — the only
-//! difference is that all color values are plain `(u8, u8, u8)` tuples rather
-//! than bracket-lib `RGB` values so that the engine can compile for any target.
+//! All color values are plain `(u8, u8, u8)` tuples so that the engine can
+//! compile for any target.
 
 use rogue_core::map::TileKind;
 

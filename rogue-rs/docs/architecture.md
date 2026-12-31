@@ -4,16 +4,15 @@
 
 ```
 rogue-core            (no renderer — pure Rogue rules, data, map, combat)
-    ├── rogue-engine  (game loop + ECS + FrameBuffer; compiles to wasm32)
-    │       └── rogue-web   (macroquad frontend — native + WASM)
-    └── rogue-cli     (bracket-lib desktop frontend — own copy of the game)
+    └── rogue-engine  (game loop + ECS + FrameBuffer; compiles to wasm32)
+            └── rogue-web   (macroquad frontend — native + WASM)
 ```
 
 ---
 
 ## rogue-core
 
-Engine-agnostic library. No ECS, no rendering, no bracket-lib.
+Engine-agnostic library. No ECS, no rendering.
 
 | Module | Purpose | Rogue v5.4.2 source |
 |--------|---------|-----------------|
@@ -49,7 +48,7 @@ const LEVEL_VAULT:    &str = include_str!("../../../assets/levels/vault.ron");
 
 ## rogue-engine
 
-Complete self-contained game. No bracket-lib. Target: `wasm32-unknown-unknown`.
+Complete self-contained game. No rendering dependency. Target: `wasm32-unknown-unknown`.
 
 ### Public API surface
 
@@ -81,7 +80,7 @@ loop {
 - Library: [`hecs`](https://github.com/Ralith/hecs) 0.11
 - Player entity stored as `game.player: Entity`
 - Query pattern: `self.world.query::<(&Position, &Monster)>().iter()`, or `query::<(Entity, &Position)>()` when the entity is needed
-- Component types in `components.rs` — `rogue-cli` has an identical copy
+- Component types in `components.rs`
 
 ### Mode state machine
 ```
@@ -99,34 +98,9 @@ Playing ←──────────────────┐
 
 ---
 
-## rogue-cli
-
-bracket-lib desktop frontend. It does not depend on `rogue-engine`; it carries its own copies of these files:
-
-- `main.rs` — BTerm construction (font, window size, tiled mode), `--demo` and `--theme`
-- `game.rs` — **nearly identical to `rogue-engine/src/game.rs`** with the BTerm API instead of FrameBuffer
-- `components.rs`, `scores.rs`, `theme.rs` — counterparts of the engine files (`theme.rs` returns bracket-lib `RGB`)
-
-Every gameplay change must be made in both `game.rs` files. Known difference: only the engine has in-game theme switching.
-
-### CLI vs Engine API differences
-
-| Aspect | rogue-engine | rogue-cli |
-|--------|-------------|-----------|
-| Input param | `Option<GameAction>` | `ctx: &mut BTerm` (reads `ctx.key`) |
-| Set glyph | `self.fb.set(x, y, fg, bg, ch: char)` | `ctx.set(x, y, fg, bg, to_cp437(ch))` |
-| Set raw CP437 | `self.fb.set_raw(x, y, fg, bg, u16)` | `ctx.set(x, y, fg, bg, u16)` |
-| Print text | `self.fb.print(x, y, fg, bg, s)` | `ctx.print_color(x, y, fg, bg, s)` |
-| Print centered | `self.fb.print_centered(y, fg, bg, s)` | `ctx.print_color_centered(y, fg, bg, s)` |
-| Draw box | `self.fb.draw_box(x, y, w, h, fg, bg)` | `ctx.draw_box(x, y, w-1, h-1, fg, bg)` |
-| Close screen | `GameAction::Cancel` or `GameAction::Quit` | `VirtualKeyCode::Escape` |
-| Clear | `self.fb.clear(bg)` | `ctx.cls()` |
-
----
-
 ## rogue-web
 
-macroquad frontend; entry point for both native and WASM builds.
+macroquad frontend for both desktop and browser. The package is `rogue-web`; its binary is `southern-rogue` on desktop, and the same source builds `southern-rogue.wasm` for the browser, copied to `rogue-web/web/rogue-web.wasm`.
 
 - `src/main.rs` — `#[macroquad::main(window_conf)]`, one main loop for each target, WASM entropy backend
 - `src/keys.rs` — `InputState` with hold-to-repeat (200 ms delay, 60 ms repeat interval)
@@ -135,7 +109,7 @@ macroquad frontend; entry point for both native and WASM builds.
 - `build.rs` — icon and name of the Windows executable
 
 ### Desktop drawing
-Text and sprites come from `rogue-cli/resources/rogue_tiles.png`, which is embedded in native builds only. The game is drawn at 1280×448 (16×16 per cell), then scaled to the window with its proportions kept and a small black border. Without key presses the game ticks 30 times a second whatever the display's refresh rate, because the autopilot's speed depends on it. The browser ticks once per frame.
+Text and sprites come from `rogue-web/resources/rogue_tiles.png`, which is embedded in native builds only. The game is drawn at 1280×448 (16×16 per cell), then scaled to the window with its proportions kept and a small black border. Without key presses the game ticks 30 times a second whatever the display's refresh rate, because the autopilot's speed depends on it. The browser ticks once per frame.
 
 ### WASM entropy
 `getrandom` with `features = ["custom"]` (NOT `"js"` — that pulls wasm-bindgen which conflicts with miniquad). Custom backend registered with `register_custom_getrandom!` in `main.rs`, seeded from miniquad's `now()` JS import + XorShift-64.
@@ -143,7 +117,7 @@ Text and sprites come from `rogue-cli/resources/rogue_tiles.png`, which is embed
 ### Building and serving WASM
 ```bash
 RUSTFLAGS="-C link-arg=--allow-undefined" cargo build --release -p rogue-web --target wasm32-unknown-unknown
-cp target/wasm32-unknown-unknown/release/rogue-web.wasm rogue-web/web/
+cp target/wasm32-unknown-unknown/release/southern-rogue.wasm rogue-web/web/rogue-web.wasm
 # bump ?v=N in rogue-web/web/index.html
 python -m http.server 8081 --directory rogue-web/web/
 ```

@@ -10,7 +10,7 @@ Row 26:   context hint (stairs, item, …)
 Row 27:   key reminder footer
 ```
 
-Constants in both game files: `SCREEN_WIDTH = 80`, `SCREEN_HEIGHT = 28`, `MAP_TOP = 1`.
+Constants in `rogue-engine/src/game.rs`: `SCREEN_WIDTH = 80`, `SCREEN_HEIGHT = 28`, `MAP_TOP = 1`.
 
 ---
 
@@ -43,9 +43,7 @@ Each item shows an action hint:
 
 Weapons and armor go into the pack when picked up. Using one equips it, and the old piece takes its place in the pack, keeping its enchantments. `t` throws the first spare weapon in the pack.
 
-Key translation:
-- rogue-engine: `char_to_inv_idx(char, scroll) -> Option<usize>`
-- rogue-cli: `vk_to_inv_idx(VirtualKeyCode, scroll) -> Option<usize>`
+Key translation: `rogue-web/src/keys.rs` maps arrows and numpad keys to movement and scrolling, and sends menu letters as `GameAction::Char`. The engine converts those letters with `char_to_inv_idx(char, scroll) -> Option<usize>`.
 
 ---
 
@@ -62,7 +60,7 @@ Priority each turn:
 5. **Collect** — walk to nearest revealed floor item
 6. **Descend** — head to Amulet of Yendor or down-stairs
 
-Demo mode: `cargo run --bin southern-rogue -- --demo` starts immediately with autopilot, as does `cargo run --release -p rogue-web -- --demo`.
+Demo mode: `cargo run --bin southern-rogue -- --demo` starts immediately with autopilot.
 
 ---
 

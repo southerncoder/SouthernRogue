@@ -1,7 +1,7 @@
 //! Platform-neutral framebuffer.
 //!
 //! The game renders into a [`FrameBuffer`] each tick; the active frontend
-//! (bracket-lib, macroquad, …) then blits it to the actual display.
+//! (macroquad) then blits it to the actual display.
 
 use crate::game::SCREEN_WIDTH;
 

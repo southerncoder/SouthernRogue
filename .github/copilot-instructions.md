@@ -9,17 +9,16 @@
 Run all commands from `rogue-rs/` (the workspace root — assets are loaded relative to cwd).
 
 ```bash
-cargo run --bin southern-rogue                        # bracket-lib desktop
-cargo run --release -p rogue-web             # macroquad desktop, set to replace the bracket-lib one
+cargo run --bin southern-rogue               # macroquad desktop
 cargo test --workspace                       # full suite
-cargo test -p rogue-cli --test bot_playthrough bot_descends_from_the_first_level  # single test
+cargo test -p rogue-engine --test bot_playthrough bot_descends_from_the_first_level  # single test
 cargo clippy --workspace
 ```
 
 **WASM build + deploy:**
 ```bash
 RUSTFLAGS="-C link-arg=--allow-undefined" cargo build --release -p rogue-web --target wasm32-unknown-unknown
-cp target/wasm32-unknown-unknown/release/rogue-web.wasm rogue-web/web/
+cp target/wasm32-unknown-unknown/release/southern-rogue.wasm rogue-web/web/rogue-web.wasm
 # bump ?v=N in rogue-web/web/index.html, then serve rogue-web/web/
 ```
 Recent Rust versions (seen on 1.98) refuse to link without that flag, because the WebGL and miniquad functions are only supplied at runtime by `mq_js_bundle.js`. In PowerShell, set it first with `$env:RUSTFLAGS = "-C link-arg=--allow-undefined"`.
@@ -28,15 +27,8 @@ Recent Rust versions (seen on 1.98) refuse to link without that flag, because th
 
 ## Critical rules
 
-### 1. Dual-file sync
-`rogue-cli/src/game.rs` and `rogue-engine/src/game.rs` contain nearly identical game logic.
-**Every gameplay change must be applied to both files.**
-
-| | rogue-engine | rogue-cli |
-|---|---|---|
-| Input | `Option<GameAction>` | `ctx.key` (`VirtualKeyCode`) |
-| Set cell | `self.fb.set(x, y, fg, bg, ch: char)` | `ctx.set(x, y, fg, bg, to_cp437(ch))` |
-| Print | `self.fb.print(x, y, fg, bg, s)` | `ctx.print_color(x, y, fg, bg, s)` |
+### 1. Single game implementation
+All gameplay logic lives in `rogue-engine/src/game.rs`; the desktop and browser builds in `rogue-web` share it.
 
 ### 2. WASM constraints
 - **Never** use `getrandom = { features = ["js"] }` — breaks WASM. Use `features = ["custom"]`.
@@ -46,7 +38,7 @@ Recent Rust versions (seen on 1.98) refuse to link without that flag, because th
 - After any engine change: rebuild WASM and bump the `?v=N` cache-buster in `index.html`.
 
 ### 3. Colors
-Game code uses `(u8, u8, u8)` tuples — never bracket-lib `RGB`. Only the methods in `rogue-cli/src/theme.rs` convert to `RGB`, for drawing. Keep values in sync between both `theme.rs` files.
+Game code uses `(u8, u8, u8)` tuples throughout.
 
 ---
 
@@ -55,11 +47,10 @@ Game code uses `(u8, u8, u8)` tuples — never bracket-lib `RGB`. Only the metho
 | What | Where |
 |------|-------|
 | Game loop (engine) | `rogue-engine/src/game.rs` |
-| Game loop (CLI) | `rogue-cli/src/game.rs` |
 | Player input enum | `rogue-engine/src/action.rs` |
 | Framebuffer API | `rogue-engine/src/framebuffer.rs` |
 | ECS components | `rogue-engine/src/components.rs` |
-| Color themes | `rogue-engine/src/theme.rs` / `rogue-cli/src/theme.rs` |
+| Color themes | `rogue-engine/src/theme.rs` |
 | Dungeon + level embed | `rogue-core/src/gen/defs.rs` |
 | macroquad key input | `rogue-web/src/keys.rs` |
 | macroquad drawing | `rogue-web/src/browser.rs` (WASM) / `rogue-web/src/desktop.rs` (native) |

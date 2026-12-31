@@ -57,7 +57,7 @@ impl KnownItems {
     }
 }
 
-/// The whole game state handed to bracket-lib each tick.
+/// The whole game state handed to the frontend each tick.
 pub struct Game {
     world: World,
     map: Map,
@@ -2786,7 +2786,7 @@ impl Game {
         }
     }
 
-    /// Start the game straight into a watchable autopilot run (CLI `--demo`).
+    /// Start the game straight into a watchable autopilot run (the desktop `--demo` option).
     pub fn start_demo(&mut self) {
         self.mode = Mode::Playing;
         self.autopilot = true;
